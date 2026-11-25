@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://o2nllsy6bhar"]
 
 [ext_resource type="Texture2D" uid="uid://dwnrchblkvrcy" path="res://Assets/Sprites/Player/fresh_neutral.png" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://ba0j36v6uce0f" path="res://Scripts/main.gd" id="1_kwxat"]
 [ext_resource type="Texture2D" uid="uid://dyffneoh6xau" path="res://Assets/Sprites/Player/cyclops.png" id="1_o1aky"]
 [ext_resource type="Texture2D" uid="uid://cu8oid3bv3dxi" path="res://Assets/Sprites/Player/dead.png" id="2_kwxat"]
 [ext_resource type="Texture2D" uid="uid://bte2iseaoxdkn" path="res://Assets/Sprites/Player/dying_head_left.png" id="3_aa8k8"]
@@ -160,8 +161,11 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("15_ptfg5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_2daye")
 }],
-"loop": 2,
+"loop": 0,
 "name": &"fresh_low",
 "speed": 5.0
 }, {
@@ -383,9 +387,10 @@ animations = [{
 }]
 
 [node name="Main" type="Node2D" unique_id=252647751]
+script = ExtResource("1_kwxat")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=135327520]
+[node name="Player" type="AnimatedSprite2D" parent="." unique_id=135327520]
 position = Vector2(576, 324)
 scale = Vector2(8, 8)
 sprite_frames = SubResource("SpriteFrames_de01p")
-animation = &"fresh_middle"
+animation = &"fresh_high"
