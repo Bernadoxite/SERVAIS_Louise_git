@@ -403,6 +403,8 @@ animations = [{
 
 [node name="Main" type="Node2D" unique_id=252647751]
 script = ExtResource("1_kwxat")
+response_timer = 10.0
+left_eyebrow = Vector2(500, 250)
 
 [node name="Player" type="AnimatedSprite2D" parent="." unique_id=135327520]
 position = Vector2(576, 324)
@@ -411,4 +413,5 @@ sprite_frames = SubResource("SpriteFrames_de01p")
 animation = &"fresh_low"
 
 [node name="Fly" type="AnimatedSprite2D" parent="." unique_id=1896080910]
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_hyg88")

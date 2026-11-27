@@ -5,15 +5,13 @@ var combo = false
 var combo_released_timer := 0.0
 
 @onready var fly : AnimatedSprite2D = $Fly
-@export var speed := 400.0
+@export var fly_speed := 400.0
 @export var response_timer := 2.0
-
 var fly_landed := false
 
 @export var left_eyebrow := Vector2(200,0)
 
-
-
+var round_finished := false
 
 func _process(delta: float) -> void:
 	
@@ -49,14 +47,17 @@ func _process(delta: float) -> void:
 		
 	
 	
-	fly.position = fly.position.move_toward(left_eyebrow, speed * delta)
+	fly.position = fly.position.move_toward(left_eyebrow, fly_speed * delta)
+	
 	if fly.position == left_eyebrow : 
 		fly_landed = true
 	
-	if fly_landed == true : 
+	if fly_landed == true and round_finished == false: 
 		response_timer -= delta
 		if Input.is_action_just_pressed("ui_left")	:
 			print ("Win")
+			round_finished = true
 		else : 
 			if response_timer<= 0:
 				print ("Fail")
+				round_finished = true
