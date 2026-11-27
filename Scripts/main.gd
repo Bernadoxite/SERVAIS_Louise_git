@@ -11,7 +11,7 @@ var combo_released_timer := 0.0
 @export var left_eyebrow := Vector2(200,0)
 @export var fly_exit_point := Vector2(0,0)
 
-enum FlyMovement {COMING, LANDED, LEAVING}
+enum FlyMovement {COMING, LANDED, LEAVING, STAYING}
 var fly_movement := FlyMovement.COMING
 
 
@@ -54,13 +54,18 @@ func _process(delta: float) -> void:
 	
 		FlyMovement.LANDED: 
 			response_timer -= delta
-			if Input.is_action_just_pressed("ui_left")	:
+			if Input.is_action_just_pressed("ui_left") and 	not Input.is_action_pressed("ui_right"):
 				print ("Win")
 				fly_movement = FlyMovement.LEAVING
 				fly.position = fly.position.move_toward(fly_exit_point, fly_speed * delta)
-			else : 
+			else :
 				if response_timer<= 0:
 					print ("Fail")
+					fly_movement = FlyMovement.STAYING
+					
+		FlyMovement.STAYING : 
+			pass
+				
 				
 		FlyMovement.LEAVING : 
 			fly.position = fly.position.move_toward(fly_exit_point, fly_speed * delta)
