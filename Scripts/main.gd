@@ -54,7 +54,7 @@ func _process(delta: float) -> void:
 	
 		FlyMovement.LANDED: 
 			response_timer -= delta
-			if Input.is_action_just_pressed("ui_left") and 	not Input.is_action_pressed("ui_right"):
+			if Input.is_action_just_pressed("ui_left") :
 				print ("Win")
 				fly_movement = FlyMovement.LEAVING
 				fly.position = fly.position.move_toward(fly_exit_point, fly_speed * delta)
