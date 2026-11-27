@@ -43,6 +43,7 @@
 [ext_resource type="Texture2D" uid="uid://bp5oqnaou2412" path="res://Assets/Sprites/Player/verydying_middle.png" id="40_qnggo"]
 [ext_resource type="Texture2D" uid="uid://urwk0v773bwx" path="res://Assets/Sprites/Player/verydying_neutral.png" id="41_tab3y"]
 [ext_resource type="Texture2D" uid="uid://cvm6c4cx8pr1i" path="res://Assets/Sprites/Player/verydying_right.png" id="42_1tvlp"]
+[ext_resource type="Texture2D" uid="uid://bohvl52o1eass" path="res://Assets/Sprites/Fly/fly.svg" id="44_aa8k8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_de01p"]
 animations = [{
@@ -389,6 +390,17 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_hyg88"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("44_aa8k8")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="Main" type="Node2D" unique_id=252647751]
 script = ExtResource("1_kwxat")
 
@@ -397,3 +409,6 @@ position = Vector2(576, 324)
 scale = Vector2(7.0800004, 7.280002)
 sprite_frames = SubResource("SpriteFrames_de01p")
 animation = &"fresh_low"
+
+[node name="Fly" type="AnimatedSprite2D" parent="." unique_id=1896080910]
+sprite_frames = SubResource("SpriteFrames_hyg88")
