@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bm2v1etdifwhg"]
+
+[ext_resource type="Texture2D" uid="uid://bohvl52o1eass" path="res://Assets/Sprites/Fly/fly.svg" id="1_yxdyo"]
+[ext_resource type="Script" uid="uid://be3x7s0gregl2" path="res://Scripts/fly.gd" id="2_3v8d7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_de01p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_yxdyo")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Fly" type="AnimatedSprite2D" unique_id=721523942]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_de01p")
+script = ExtResource("2_3v8d7")
