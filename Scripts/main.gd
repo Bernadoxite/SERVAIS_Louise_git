@@ -1,37 +1,45 @@
 extends Node2D
 
 @onready var player : AnimatedSprite2D = $Player
-@onready var combo = false
 
-func _ready() -> void:
-	pass
+var combo = false
+var combo_released_timer := 0.0
 
 
 func _process(delta: float) -> void:
 	
 	
-		
 	if Input.is_action_pressed("ui_left") and Input.is_action_pressed("ui_right"):
-		player.play("fresh_low")
 		combo = true
+		combo_released_timer = 0.0
+		player.play("fresh_low")
 		
-	
-		
-	elif  combo==true  and not Input.is_action_pressed("ui_left") and not Input.is_action_pressed("ui_right"):
-		player.play("fresh_high")
-		combo = false
-		
-		
-	
 		
 	elif Input.is_action_pressed("ui_right"):
-		player.play("fresh_right")
-		combo = false
+		if combo == true :
+			combo_released_timer += 1
+			if combo_released_timer >6:
+				combo = false
+		
+		elif combo == false : 
+			player.play("fresh_right")
+			
+			
 	elif Input.is_action_pressed("ui_left"):
-		player.play("fresh_left")
-		combo = false
-	
+		if combo == true :
+			combo_released_timer += 1
+			if combo_released_timer >6:
+				combo = false
+		
+		elif combo == false : 
+			player.play("fresh_left")
+		
 	else :
-		if player.animation != "fresh_high" or not player.is_playing():
+		if combo == true : 
+			player.play("fresh_high")
+			combo = false
+			
+		elif player.animation != "fresh_high" or not player.is_playing():
 			player.play("fresh_neutral")
+		
 	
