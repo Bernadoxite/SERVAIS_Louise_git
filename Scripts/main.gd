@@ -7,14 +7,15 @@ var combo_released_timer := 0.0
 @onready var fly : AnimatedSprite2D = $Fly
 @export var fly_speed := 400.0
 @export var response_timer := 2.0
-var fly_landed := false
 
 @export var left_eyebrow := Vector2(200,0)
+@export var fly_exit_point := Vector2(0,0)
 
-var round_finished := false
+enum FlyMovement {COMING, LANDED, LEAVING}
+var fly_movement := FlyMovement.COMING
+
 
 func _process(delta: float) -> void:
-	
 	
 	if Input.is_action_pressed("ui_left") and Input.is_action_pressed("ui_right"):
 		combo = true
@@ -45,19 +46,22 @@ func _process(delta: float) -> void:
 		elif player.animation != "fresh_high" or not player.is_playing():
 			player.play("fresh_neutral")
 		
+	match fly_movement : 
+		FlyMovement.COMING : 
+			fly.position = fly.position.move_toward(left_eyebrow, fly_speed * delta)
+			if fly.position == left_eyebrow : 
+				fly_movement = FlyMovement.LANDED
 	
-	
-	fly.position = fly.position.move_toward(left_eyebrow, fly_speed * delta)
-	
-	if fly.position == left_eyebrow : 
-		fly_landed = true
-	
-	if fly_landed == true and round_finished == false: 
-		response_timer -= delta
-		if Input.is_action_just_pressed("ui_left")	:
-			print ("Win")
-			round_finished = true
-		else : 
-			if response_timer<= 0:
-				print ("Fail")
-				round_finished = true
+		FlyMovement.LANDED: 
+			response_timer -= delta
+			if Input.is_action_just_pressed("ui_left")	:
+				print ("Win")
+				fly_movement = FlyMovement.LEAVING
+				fly.position = fly.position.move_toward(fly_exit_point, fly_speed * delta)
+			else : 
+				if response_timer<= 0:
+					print ("Fail")
+				
+		FlyMovement.LEAVING : 
+			fly.position = fly.position.move_toward(fly_exit_point, fly_speed * delta)
+			
