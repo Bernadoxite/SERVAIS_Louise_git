@@ -4,6 +4,7 @@ signal win
 signal fail
 
 @onready var fly : AnimatedSprite2D = $Fly
+
 @export var fly_speed := 400
 @export var response_time := 2.0
 @export var landing_point := Vector2(500,250)
@@ -31,7 +32,7 @@ func _process(delta: float) -> void:
 	
 		FlyMovement.LANDED: 
 			response_time_remaining -= delta
-			if Input.is_action_just_pressed("ui_left") :
+			if Input.is_action_just_pressed("ui_left") and not Input.is_action_pressed("ui_right") :
 				print ("Win")
 				win.emit()
 				fly_movement = FlyMovement.LEAVING
