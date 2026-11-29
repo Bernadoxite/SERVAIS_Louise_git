@@ -1,10 +1,16 @@
 extends Node2D
 
 @onready var player : AnimatedSprite2D = $Player
+@onready var fly: AnimatedSprite2D = $Fly 
+
 var combo = false
 var combo_released_timer := 0.0
+@export var combo_release_frames := 10
 
-@onready var fly: AnimatedSprite2D = $Fly 
+var frown_ready := false
+var frown_pressed_timer := 0.0
+@export var frown_confirm_frames := 12
+
 var rounds_won := 0
 var rounds_lost := 0
 
@@ -15,36 +21,60 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	
+	if Input.is_action_just_pressed("ui_left") and not (Input.is_action_pressed("ui_right")):
+		frown_ready = true
+		frown_pressed_timer = 0
+	
+	if combo == true:
+		frown_ready = false
+		
+	if frown_ready == true and Input.is_action_pressed("ui_left") and not Input.is_action_pressed("ui_right"):
+		frown_pressed_timer += 1
+	else:
+		frown_pressed_timer = 0
+	
+	if frown_pressed_timer == frown_confirm_frames:
+		frown()
+	
 	if Input.is_action_pressed("ui_left") and Input.is_action_pressed("ui_right"):
 		combo = true
+		combo_released_timer = 0
 		player.play("fresh_low")
 		
-	elif combo == true and (Input.is_action_just_released("ui_right") or Input.is_action_just_released("ui_left")):
-		
-		if not Input.is_action_pressed("ui_right") and not Input.is_action_pressed("ui_left"):
-			player.play("fresh_high")
-			combo = false
-			
-		else:
-			player.play("fresh_neutral")
-			combo = false
-			
 	elif player.animation == "fresh_high" and player.is_playing():
 		pass
+		
+	elif combo == true:
+		combo_released_timer += 1
+		if Input.is_action_just_released("ui_left") or Input.is_action_just_released("ui_right"):
+			if Input.is_action_pressed("ui_left") or Input.is_action_pressed("ui_right"):
+				combo_released_timer = 0
+				player.play("fresh_neutral") 		
+			else:
+				combo = false
+				player.play("fresh_high") 
+		elif combo_released_timer > combo_release_frames:
+			combo = false 
+			if Input.is_action_pressed("ui_left"):
+				player.play("fresh_left")
+			elif Input.is_action_pressed("ui_right"):
+				player.play("fresh_right")
+			else:
+				player.play("fresh_high")
 			
 	elif Input.is_action_pressed("ui_left"):
+		if Input.is_action_just_pressed("ui_left"):
 			player.play("fresh_left")
-			frown()
 			
+
 	elif Input.is_action_pressed("ui_right"):
+		if Input.is_action_just_pressed("ui_right"):
 			player.play("fresh_right")
-			
+
 	else:
-			player.play("fresh_neutral")
+		player.play("fresh_neutral")
 		
-	
-			
-			
+		
 func frown() -> void : 
 	fly.frown()
 
