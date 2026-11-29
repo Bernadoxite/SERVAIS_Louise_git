@@ -11,7 +11,7 @@ enum WinAction {LEFT, RIGHT, COMBO_RELEASE}
 @export var response_time := 2.0
 @export var restart_time := 1.5
 @export var exit_point := Vector2(0,0)
-@export var landing_points : Array[Vector2] = [Vector2(500,250), Vector2(650,250), Vector2(575,250)]
+@export var landing_points : Array[Vector2] = [Vector2(500,250), Vector2(650,250), Vector2(575,290)]
 
 
 var  response_time_remaining :=2.0

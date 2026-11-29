@@ -66,7 +66,7 @@ func _process(delta: float) -> void:
 			else:
 				combo = false
 				player.play("fresh_high") 
-				frown_direction = 2
+				fly.attempt(2)
 				
 		elif combo_released_timer > combo_release_frames:
 			combo = false 
