@@ -32,23 +32,15 @@ func _process(delta: float) -> void:
 	
 		FlyMovement.LANDED: 
 			response_time_remaining -= delta
-			#if Input.is_action_just_pressed("ui_left") and not Input.is_action_pressed("ui_right") :
-				#print ("Win")
-				#win.emit()
-				#fly_movement = FlyMovement.LEAVING
-				#restart_time_remaining = restart_time  
-				
 			if response_time_remaining <= 0:
 					print ("Fail")
 					fail.emit()
 					fly_movement = FlyMovement.STAYING
-					
-					
+							
 		FlyMovement.STAYING : 
 			restart_time_remaining -=delta
 			if restart_time_remaining <= 0:
 				restart()
-				
 				
 		FlyMovement.LEAVING : 
 			position = position.move_toward(exit_point, fly_speed * delta)
