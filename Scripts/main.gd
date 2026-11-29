@@ -33,6 +33,7 @@ func _process(delta: float) -> void:
 			combo_released_timer += 1
 			if combo_released_timer >6:
 				combo = false
+			
 		elif combo == false : 
 			player.play("fresh_right")
 			
