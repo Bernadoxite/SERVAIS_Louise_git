@@ -12,6 +12,9 @@ var frown_direction := 0
 var frown_pressed_timer := 0.0
 @export var frown_confirm_frames := 12
 
+@export var states : Array[String] = ["fresh", "nosebleed", "redeye", "dying", "verydying"]
+var state_index := 0
+
 var rounds_won := 0
 var rounds_lost := 0
 
@@ -51,9 +54,9 @@ func _process(delta: float) -> void:
 	if Input.is_action_pressed("ui_left") and Input.is_action_pressed("ui_right"):
 		combo = true
 		combo_released_timer = 0
-		player.play("fresh_low")
+		play_action("low")
 		
-	elif player.animation == "fresh_high" and player.is_playing():
+	elif player.animation == states[state_index] + "_high" and player.is_playing():
 		pass
 		
 	elif combo == true:
@@ -61,33 +64,33 @@ func _process(delta: float) -> void:
 		if Input.is_action_just_released("ui_left") or Input.is_action_just_released("ui_right"):
 			if Input.is_action_pressed("ui_left") or Input.is_action_pressed("ui_right"):
 				combo_released_timer = 0
-				player.play("fresh_neutral") 
+				play_action("neutral") 
 						
 			else:
 				combo = false
-				player.play("fresh_high") 
+				play_action("high") 
 				fly.attempt(2)
 				
 		elif combo_released_timer > combo_release_frames:
 			combo = false 
 			if Input.is_action_pressed("ui_left"):
-				player.play("fresh_left")
+				play_action("left")
 			elif Input.is_action_pressed("ui_right"):
-				player.play("fresh_right")
+				play_action("right")
 			else:
-				player.play("fresh_high")
+				play_action("high")
 			
 	elif Input.is_action_pressed("ui_left"):
 		if Input.is_action_just_pressed("ui_left"):
-			player.play("fresh_left")
+			play_action("left")
 			
 
 	elif Input.is_action_pressed("ui_right"):
 		if Input.is_action_just_pressed("ui_right"):
-			player.play("fresh_right")
+			play_action("right")
 
 	else:
-		player.play("fresh_neutral")
+		play_action("neutral")
 		
 		
 func frown() -> void : 
@@ -100,4 +103,9 @@ func win() -> void:
 func fail() -> void:
 	rounds_lost += 1
 	print("FAILS : ", rounds_lost)
+	state_index += 1
+	if state_index >= states.size () : 
+		print("GAME OVER")
 	
+func play_action(action : String) -> void : 
+	player.play(states[state_index] + "_" + action)

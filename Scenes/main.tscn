@@ -80,10 +80,13 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.5,
+"texture": ExtResource("7_jut3y")
+}, {
+"duration": 1.2,
 "texture": ExtResource("5_nwwfm")
 }],
-"loop": 2,
+"loop": 0,
 "name": &"dying_high",
 "speed": 5.0
 }, {
@@ -97,7 +100,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("7_jut3y")
+"texture": ExtResource("8_v2nl5")
 }],
 "loop": 2,
 "name": &"dying_low",
@@ -144,13 +147,10 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.5,
 "texture": ExtResource("15_ptfg5")
 }, {
-"duration": 2.0,
-"texture": ExtResource("13_gsvbx")
-}, {
-"duration": 1.0,
+"duration": 1.2,
 "texture": ExtResource("13_gsvbx")
 }],
 "loop": 0,
@@ -214,10 +214,13 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.5,
+"texture": ExtResource("23_my4ki")
+}, {
+"duration": 1.2,
 "texture": ExtResource("21_qax2n")
 }],
-"loop": 2,
+"loop": 0,
 "name": &"nosebleed_high",
 "speed": 5.0
 }, {
@@ -231,7 +234,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("23_my4ki")
+"texture": ExtResource("24_lx3vj")
 }],
 "loop": 2,
 "name": &"nosebleed_low",
@@ -278,10 +281,13 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.5,
+"texture": ExtResource("31_r7bbj")
+}, {
+"duration": 1.2,
 "texture": ExtResource("29_owhal")
 }],
-"loop": 2,
+"loop": 0,
 "name": &"redeye_high",
 "speed": 5.0
 }, {
@@ -295,7 +301,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("31_r7bbj")
+"texture": ExtResource("32_e5peh")
 }],
 "loop": 2,
 "name": &"redeye_low",
@@ -342,10 +348,13 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.5,
+"texture": ExtResource("39_fd3ed")
+}, {
+"duration": 1.2,
 "texture": ExtResource("37_jekl6")
 }],
-"loop": 2,
+"loop": 0,
 "name": &"verydying_high",
 "speed": 5.0
 }, {
@@ -359,7 +368,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("39_fd3ed")
+"texture": ExtResource("40_qnggo")
 }],
 "loop": 2,
 "name": &"verydying_low",
@@ -398,6 +407,6 @@ frown_confirm_frames = 6
 position = Vector2(576, 324)
 scale = Vector2(7.0800004, 7.280002)
 sprite_frames = SubResource("SpriteFrames_de01p")
-animation = &"fresh_low"
+animation = &"dying_high"
 
 [node name="Fly" parent="." unique_id=721523942 instance=ExtResource("44_aa8k8")]
