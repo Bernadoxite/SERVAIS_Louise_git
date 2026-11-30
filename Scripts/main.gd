@@ -24,7 +24,7 @@ func _process(delta: float) -> void:
 	if player.animation == states[state_index] + "_high" and player.is_playing():
 		return
 		
-	if Input.is_action_pressed("ui_left") and Input.is_action_pressed("ui_right") :
+	if Input.is_action_pressed("frown_left") and Input.is_action_pressed("frown_right") :
 		if combo == false:
 			combo = true
 			play_action("low") 
@@ -36,20 +36,20 @@ func _process(delta: float) -> void:
 		fly.attempt(Fly.WinAction.COMBO_RELEASE)
 		return
 		
-	if Input.is_action_just_pressed("ui_left"):
+	if Input.is_action_just_pressed("frown_left"):
 		play_action("left")
 		fly.attempt(Fly.WinAction.LEFT)
-	elif Input.is_action_just_pressed("ui_right"):
+	elif Input.is_action_just_pressed("frown_right"):
 		play_action("right")
 		fly.attempt(Fly.WinAction.RIGHT)
 	
 func _on_anim_finished() -> void:
-	if Input.is_action_pressed("ui_left") and Input.is_action_pressed("ui_right"):
+	if Input.is_action_pressed("frown_left") and Input.is_action_pressed("frown_right"):
 		combo = true
 		play_action("low")
-	elif Input.is_action_pressed("ui_left"):
+	elif Input.is_action_pressed("frown_left"):
 		play_action("left")
-	elif Input.is_action_pressed("ui_right"):
+	elif Input.is_action_pressed("frown_right"):
 		play_action("right")
 	else:
 		play_action("neutral")
