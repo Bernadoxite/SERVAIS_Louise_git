@@ -1,5 +1,7 @@
 extends AnimatedSprite2D
 
+class_name Fly
+
 signal win
 signal fail
 
