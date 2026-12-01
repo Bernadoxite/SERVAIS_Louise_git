@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var player : AnimatedSprite2D = $Player
 @onready var fly: AnimatedSprite2D = $Fly 
+@onready var swatter: AnimatedSprite2D = $Swatter
 
 var combo = false
 
