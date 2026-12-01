@@ -30,6 +30,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_460qn"]
 resource_name = "swat"
+step = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
