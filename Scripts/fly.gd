@@ -11,7 +11,7 @@ enum WinAction {LEFT, RIGHT, COMBO_RELEASE}
 @export var response_time := 2.0
 @export var restart_time := 1.5
 @export var exit_points : Array[Vector2] = [Vector2(200,-30), Vector2(950,-30), Vector2(575,-30)]
-@export var landing_points : Array[Vector2] = [Vector2(500,250), Vector2(650,250), Vector2(575,290)]
+@export var landing_points : Array[Vector2] = [Vector2(500,275), Vector2(650,275), Vector2(575,280)]
 
 
 var  response_time_remaining :=2.0
@@ -30,11 +30,13 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	match fly_movement : 
 		FlyMovement.COMING : 
+			play("flying")
 			position = position.move_toward(current_landing_point, fly_speed * delta)
 			if position == current_landing_point : 
 				fly_movement = FlyMovement.LANDED
 	
 		FlyMovement.LANDED: 
+			play("landed")
 			response_time_remaining -= delta
 			if response_time_remaining <= 0:
 					print ("Fail")
@@ -42,11 +44,13 @@ func _process(delta: float) -> void:
 					fly_movement = FlyMovement.STAYING
 							
 		FlyMovement.STAYING : 
+			play("landed")
 			restart_time_remaining -=delta
 			if restart_time_remaining <= 0:
 				restart()
 				
 		FlyMovement.LEAVING : 
+			play("flying")
 			position = position.move_toward(current_exit_point, fly_speed * delta)
 			restart_time_remaining -=delta
 			if restart_time_remaining <= 0:
