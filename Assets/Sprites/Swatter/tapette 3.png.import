@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bohvl52o1eass"
-path="res://.godot/imported/fly.svg-035aff599d73aaae01bbc031e76368bd.ctex"
+uid="uid://cwm4ccg1gcuu4"
+path="res://.godot/imported/tapette 3.png-b8e88e06fa1d51f6d50efd914bd1acaa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Fly/fly.svg"
-dest_files=["res://.godot/imported/fly.svg-035aff599d73aaae01bbc031e76368bd.ctex"]
+source_file="res://Assets/Sprites/Swatter/tapette 3.png"
+dest_files=["res://.godot/imported/tapette 3.png-b8e88e06fa1d51f6d50efd914bd1acaa.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

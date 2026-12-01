@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bqntwdldpahjg"
-path="res://.godot/imported/swatter.svg-3eb3c368b351f02a9fca7f88e881d77c.ctex"
+uid="uid://dlwocxqrd07ty"
+path="res://.godot/imported/tapette 4.png-1a53fd301a3cf47b9d50575c5613ef91.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Swatter/swatter.svg"
-dest_files=["res://.godot/imported/swatter.svg-3eb3c368b351f02a9fca7f88e881d77c.ctex"]
+source_file="res://Assets/Sprites/Swatter/tapette 4.png"
+dest_files=["res://.godot/imported/tapette 4.png-1a53fd301a3cf47b9d50575c5613ef91.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false
