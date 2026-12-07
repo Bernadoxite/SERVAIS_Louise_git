@@ -71,6 +71,13 @@ func win() -> void:
 func fail() -> void:
 	rounds_lost += 1
 	print("FAILS : ", rounds_lost)
+	
+	var swatter := SWATTER.instantiate()
+	add_child(swatter)
+	swatter.get_node("AnimationPlayer").play("swat")
+	await get_tree().create_timer(1.0).timeout
+	swatter.queue_free()
+	
 	state_index += 1
 	
 	if state_index >= states.size () : 
@@ -78,12 +85,8 @@ func fail() -> void:
 		print("GAME OVER")
 		return
 		
-	var swatter := SWATTER.instantiate()
+	
 
 	
-	add_child(swatter)
-	swatter.get_node("AnimationPlayer").play("swat")
-	await get_tree().create_timer(1.0).timeout
-
-	swatter.queue_free()
+	
 	
