@@ -11,6 +11,7 @@ var state_index := 0
 
 var rounds_won := 0
 var rounds_lost := 0
+var game_over := false
 
 
 func _ready() -> void:
@@ -21,6 +22,9 @@ func _ready() -> void:
 	
 
 func _process(delta: float) -> void:
+	
+	if game_over == true : 
+		return
 	
 	if player.animation == states[state_index] + "_high" and player.is_playing():
 		return
@@ -67,5 +71,7 @@ func fail() -> void:
 	print("FAILS : ", rounds_lost)
 	state_index += 1
 	if state_index >= states.size () : 
+		game_over = true
 		print("GAME OVER")
+		return
 	

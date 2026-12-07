@@ -412,6 +412,5 @@ animation = &"verydying_right"
 [node name="Fly" parent="." unique_id=721523942 instance=ExtResource("44_aa8k8")]
 
 [node name="Swatter" parent="." unique_id=1079750814 instance=ExtResource("45_kqrg6")]
-visible = false
 position = Vector2(643, 478.00003)
 rotation = -0.39618975
