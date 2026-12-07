@@ -75,7 +75,7 @@ func fail() -> void:
 	var swatter := SWATTER.instantiate()
 	add_child(swatter)
 	swatter.get_node("AnimationPlayer").play("swat")
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(0.5).timeout
 	swatter.queue_free()
 	
 	state_index += 1
