@@ -44,7 +44,6 @@
 [ext_resource type="Texture2D" uid="uid://urwk0v773bwx" path="res://Assets/Sprites/Player/verydying_neutral.png" id="41_tab3y"]
 [ext_resource type="Texture2D" uid="uid://cvm6c4cx8pr1i" path="res://Assets/Sprites/Player/verydying_right.png" id="42_1tvlp"]
 [ext_resource type="PackedScene" uid="uid://bm2v1etdifwhg" path="res://Scenes/fly.tscn" id="44_aa8k8"]
-[ext_resource type="PackedScene" uid="uid://d4nvibmaf7jdi" path="res://Scenes/swatter.tscn" id="45_kqrg6"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_de01p"]
 animations = [{
@@ -410,7 +409,3 @@ sprite_frames = SubResource("SpriteFrames_de01p")
 animation = &"verydying_right"
 
 [node name="Fly" parent="." unique_id=721523942 instance=ExtResource("44_aa8k8")]
-
-[node name="Swatter" parent="." unique_id=1079750814 instance=ExtResource("45_kqrg6")]
-position = Vector2(643, 478.00003)
-rotation = -0.39618975

@@ -2,7 +2,7 @@ extends Node2D
 
 @onready var player : AnimatedSprite2D = $Player
 @onready var fly: AnimatedSprite2D = $Fly 
-@onready var swatter: AnimatedSprite2D = $Swatter
+
 
 var combo = false
 
@@ -13,12 +13,14 @@ var rounds_won := 0
 var rounds_lost := 0
 var game_over := false
 
+const SWATTER = preload("res://scenes/swatter.tscn")
 
 func _ready() -> void:
 	fly.win.connect(win)
 	fly.fail.connect(fail)
 	player.animation_finished.connect(_on_anim_finished)
 	play_action("neutral")
+	
 	
 
 func _process(delta: float) -> void:
@@ -70,8 +72,18 @@ func fail() -> void:
 	rounds_lost += 1
 	print("FAILS : ", rounds_lost)
 	state_index += 1
+	
 	if state_index >= states.size () : 
 		game_over = true
 		print("GAME OVER")
 		return
+		
+	var swatter := SWATTER.instantiate()
+
+	
+	add_child(swatter)
+	swatter.get_node("AnimationPlayer").play("swat")
+	await get_tree().create_timer(1.0).timeout
+
+	swatter.queue_free()
 	
