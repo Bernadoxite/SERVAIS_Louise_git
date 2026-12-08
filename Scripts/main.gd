@@ -103,7 +103,7 @@ func win() -> void:
 	print("WINS : ", rounds_won)
 	if rounds_won % 2== 0:
 		#spawn_interval -= 0.5
-		spawn_interval = max(spawn_interval - 0.3, min_spawn_interval)
+		spawn_interval = max(spawn_interval - 0.4, min_spawn_interval)
 	
 		
 	
