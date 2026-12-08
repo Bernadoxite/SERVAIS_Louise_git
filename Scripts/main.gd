@@ -17,6 +17,7 @@ const FLY = preload("res://scenes/fly.tscn")
 
 @export var spawn_interval := 4.0 
 var spawn_time_remaining := 4.0
+@export var min_spawn_interval := 0.8
 
 func _ready() -> void:
 	#fly.win.connect(win)
@@ -41,22 +42,28 @@ func _process(delta: float) -> void:
 		return
 			
 	if combo == true :
-		combo = false
-		play_action("high")
-		for child in get_children():
-			if child is Fly:
-				child.attempt(Fly.WinAction.COMBO_RELEASE)
+		if not Input.is_action_pressed("frown_left") and not Input.is_action_pressed("frown_right"): 
+			combo = false
+			play_action("high")
+			for child in get_children():
+				if child is Fly:
+					child.attempt(Fly.WinAction.COMBO_RELEASE)
 		#fly.attempt(Fly.WinAction.COMBO_RELEASE)
 		return
 		
 	if Input.is_action_just_pressed("frown_left"):
 		play_action("left")
+	elif Input.is_action_just_pressed("frown_right"):
+		play_action("right")
+		
+	if Input.is_action_just_released("frown_left"):
+		#play_action("left")
 		for child in get_children():
 			if child is Fly:
 				child.attempt(Fly.WinAction.LEFT)
 		#fly.attempt(Fly.WinAction.LEFT)
-	elif Input.is_action_just_pressed("frown_right"):
-		play_action("right")
+	elif Input.is_action_just_released("frown_right"):
+		#play_action("right")
 		for child in get_children():
 			if child is Fly:
 				child.attempt(Fly.WinAction.RIGHT)
@@ -67,19 +74,21 @@ func _process(delta: float) -> void:
 	if spawn_time_remaining <= 0:
 		spawn_time_remaining = spawn_interval
 		#spawn_interval *= spawn_acceleration
+		
 		var fly := FLY.instantiate() 
 		add_child(fly)
 		fly.win.connect(win)
 		fly.fail.connect(fail)
+		
 	
 func _on_anim_finished() -> void:
 	if Input.is_action_pressed("frown_left") and Input.is_action_pressed("frown_right"):
 		combo = true
 		play_action("low")
-	elif Input.is_action_pressed("frown_left"):
-		play_action("left")
-	elif Input.is_action_pressed("frown_right"):
-		play_action("right")
+	#elif Input.is_action_pressed("frown_left"):
+		#play_action("left")
+	#elif Input.is_action_pressed("frown_right"):
+		#play_action("right")
 	else:
 		play_action("neutral")
 		
@@ -92,8 +101,9 @@ func play_action(action : String) -> void :
 func win() -> void:
 	rounds_won += 1
 	print("WINS : ", rounds_won)
-	if rounds_won % 3== 0:
-		spawn_interval -= 0.5
+	if rounds_won % 2== 0:
+		#spawn_interval -= 0.5
+		spawn_interval = max(spawn_interval - 0.3, min_spawn_interval)
 	
 		
 	

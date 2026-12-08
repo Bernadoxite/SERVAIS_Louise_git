@@ -8,7 +8,7 @@ signal fail
 enum WinAction {LEFT, RIGHT, COMBO_RELEASE}
 
 @export var fly_speed := 400
-@export var response_time := 2.0
+@export var response_time := 1.5
 @export var exit_time := 1.5
 @export var entry_points : Array[Vector2] = [Vector2(200,-30), Vector2(950,-30), Vector2(575,-30)]
 @export var landing_points : Array[Vector2] = [Vector2(500,275), Vector2(650,275), Vector2(575,280)]
