@@ -16,6 +16,7 @@ const SWATTER = preload("res://scenes/swatter.tscn")
 const FLY = preload("res://scenes/fly.tscn")
 
 @export var spawn_interval := 4.0 
+@export var spawn_acceleration := 0.95
 var spawn_time_remaining := 4.0
 
 func _ready() -> void:
@@ -66,6 +67,7 @@ func _process(delta: float) -> void:
 	spawn_time_remaining -= delta
 	if spawn_time_remaining <= 0:
 		spawn_time_remaining = spawn_interval
+		spawn_interval *= spawn_acceleration
 		var fly := FLY.instantiate() 
 		add_child(fly)
 		fly.win.connect(win)

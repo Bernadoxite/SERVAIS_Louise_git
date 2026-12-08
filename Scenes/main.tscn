@@ -400,6 +400,7 @@ animations = [{
 
 [node name="Main" type="Node2D" unique_id=252647751]
 script = ExtResource("1_kwxat")
+spawn_interval = 5.0
 
 [node name="Player" type="AnimatedSprite2D" parent="." unique_id=135327520]
 position = Vector2(576, 324)
