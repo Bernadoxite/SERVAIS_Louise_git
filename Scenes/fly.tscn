@@ -33,6 +33,6 @@ animations = [{
 [node name="Fly" type="AnimatedSprite2D" unique_id=721523942]
 scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_de01p")
-animation = &"flying"
-frame_progress = 0.18997958
+animation = &"landed"
 script = ExtResource("2_3v8d7")
+exit_time = 0.5

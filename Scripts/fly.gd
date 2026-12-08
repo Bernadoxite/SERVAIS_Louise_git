@@ -9,13 +9,13 @@ enum WinAction {LEFT, RIGHT, COMBO_RELEASE}
 
 @export var fly_speed := 400
 @export var response_time := 2.0
-@export var restart_time := 1.5
-@export var exit_points : Array[Vector2] = [Vector2(200,-30), Vector2(950,-30), Vector2(575,-30)]
+@export var exit_time := 1.5
+@export var entry_points : Array[Vector2] = [Vector2(200,-30), Vector2(950,-30), Vector2(575,-30)]
 @export var landing_points : Array[Vector2] = [Vector2(500,275), Vector2(650,275), Vector2(575,280)]
 
 
 var  response_time_remaining :=2.0
-var restart_time_remaining :=1.5
+var exit_time_remaining :=1.5
 
 enum FlyMovement {COMING, LANDED, LEAVING, STAYING}
 var fly_movement := FlyMovement.COMING
@@ -25,7 +25,14 @@ var current_landing_point := Vector2.ZERO
 var win_action : WinAction = WinAction.LEFT
 
 func _ready() -> void:
-	restart()
+	#restart()
+	
+	current_exit_point = entry_points.pick_random() 
+	win_action = WinAction.values().pick_random()
+	current_landing_point = landing_points[win_action] 
+	position = current_exit_point
+	response_time_remaining = response_time
+	exit_time_remaining = exit_time
 	
 func _process(delta: float) -> void:
 	match fly_movement : 
@@ -45,16 +52,16 @@ func _process(delta: float) -> void:
 							
 		FlyMovement.STAYING : 
 			play("landed")
-			restart_time_remaining -=delta
-			if restart_time_remaining <= 0:
-				restart()
+			exit_time_remaining -=delta
+			if exit_time_remaining <= 0:
+				queue_free()
 				
 		FlyMovement.LEAVING : 
 			play("flying")
 			position = position.move_toward(current_exit_point, fly_speed * delta)
-			restart_time_remaining -=delta
-			if restart_time_remaining <= 0:
-				restart()
+			exit_time_remaining -=delta
+			if exit_time_remaining <= 0:
+				queue_free()
 			
 	
 func attempt(action : WinAction) -> void :
@@ -63,16 +70,16 @@ func attempt(action : WinAction) -> void :
 			print ("Win")
 			win.emit()
 			fly_movement = FlyMovement.LEAVING
-			restart_time_remaining = restart_time 
+			exit_time_remaining = 2
 	
 
-func restart() -> void:
-	win_action = WinAction.values().pick_random()
-	current_landing_point = landing_points[win_action]
-	current_exit_point = exit_points[win_action]
-	
-	position = current_exit_point
-	fly_movement = FlyMovement.COMING
-	response_time_remaining = response_time
-	restart_time_remaining = restart_time
-	
+#func restart() -> void:
+	#win_action = WinAction.values().pick_random()
+	#current_landing_point = landing_points[win_action]
+	#current_exit_point = exit_points[win_action]
+	#
+	#position = current_exit_point
+	#fly_movement = FlyMovement.COMING
+	#response_time_remaining = response_time
+	#restart_time_remaining = restart_time
+	#

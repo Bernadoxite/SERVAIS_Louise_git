@@ -1,8 +1,7 @@
 extends Node2D
 
 @onready var player : AnimatedSprite2D = $Player
-@onready var fly: AnimatedSprite2D = $Fly 
-
+#@onready var fly: AnimatedSprite2D = $Fly 
 
 var combo = false
 
@@ -14,10 +13,14 @@ var rounds_lost := 0
 var game_over := false
 
 const SWATTER = preload("res://scenes/swatter.tscn")
+const FLY = preload("res://scenes/fly.tscn")
+
+@export var spawn_interval := 4.0 
+var spawn_time_remaining := 4.0
 
 func _ready() -> void:
-	fly.win.connect(win)
-	fly.fail.connect(fail)
+	#fly.win.connect(win)
+	#fly.fail.connect(fail)
 	player.animation_finished.connect(_on_anim_finished)
 	play_action("neutral")
 	
@@ -40,15 +43,33 @@ func _process(delta: float) -> void:
 	if combo == true :
 		combo = false
 		play_action("high")
-		fly.attempt(Fly.WinAction.COMBO_RELEASE)
+		for child in get_children():
+			if child is Fly:
+				child.attempt(Fly.WinAction.COMBO_RELEASE)
+		#fly.attempt(Fly.WinAction.COMBO_RELEASE)
 		return
 		
 	if Input.is_action_just_pressed("frown_left"):
 		play_action("left")
-		fly.attempt(Fly.WinAction.LEFT)
+		for child in get_children():
+			if child is Fly:
+				child.attempt(Fly.WinAction.LEFT)
+		#fly.attempt(Fly.WinAction.LEFT)
 	elif Input.is_action_just_pressed("frown_right"):
 		play_action("right")
-		fly.attempt(Fly.WinAction.RIGHT)
+		for child in get_children():
+			if child is Fly:
+				child.attempt(Fly.WinAction.RIGHT)
+		#fly.attempt(Fly.WinAction.RIGHT)
+		
+		
+	spawn_time_remaining -= delta
+	if spawn_time_remaining <= 0:
+		spawn_time_remaining = spawn_interval
+		var fly := FLY.instantiate() 
+		add_child(fly)
+		fly.win.connect(win)
+		fly.fail.connect(fail)
 	
 func _on_anim_finished() -> void:
 	if Input.is_action_pressed("frown_left") and Input.is_action_pressed("frown_right"):
@@ -60,6 +81,9 @@ func _on_anim_finished() -> void:
 		play_action("right")
 	else:
 		play_action("neutral")
+		
+		
+		
 		
 func play_action(action : String) -> void :
 	player.play(states[state_index] + "_" + action)
