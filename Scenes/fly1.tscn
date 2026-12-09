@@ -36,3 +36,4 @@ sprite_frames = SubResource("SpriteFrames_de01p")
 animation = &"landed"
 script = ExtResource("4_bkume")
 exit_time = 0.5
+combo_hold_needed = 0.1

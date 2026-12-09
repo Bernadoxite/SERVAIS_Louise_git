@@ -37,3 +37,4 @@ animation = &"landed"
 script = ExtResource("4_o4dyy")
 exit_time = 0.5
 presses_needed = 2
+combo_hold_needed = 0.2

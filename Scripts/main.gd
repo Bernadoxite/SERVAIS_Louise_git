@@ -4,6 +4,7 @@ extends Node2D
 #@onready var fly: AnimatedSprite2D = $Fly 
 
 var combo = false
+var combo_hold_timer := 0.0
 
 @export var states : Array[String] = ["fresh", "nosebleed", "redeye", "dying", "verydying"]
 var state_index := 0
@@ -32,6 +33,22 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	
+	spawn_time_remaining -= delta
+	if spawn_time_remaining <= 0:
+		spawn_time_remaining = spawn_interval
+		#spawn_interval *= spawn_acceleration
+		
+		var fly_type := FLY1
+		if rounds_won >= 10 :
+			fly_type = FLY3
+		elif rounds_won>= 3 :
+			fly_type = FLY2
+			
+		var fly := fly_type.instantiate()
+		add_child(fly)
+		fly.win.connect(win)
+		fly.fail.connect(fail)
+	
 	if game_over == true : 
 		return
 	
@@ -41,7 +58,10 @@ func _process(delta: float) -> void:
 	if Input.is_action_pressed("frown_left") and Input.is_action_pressed("frown_right") :
 		if combo == false:
 			combo = true
+			combo_hold_timer = 0.0
 			play_action("low") 
+		else : 
+			combo_hold_timer += delta
 		return
 			
 	if combo == true :
@@ -49,7 +69,7 @@ func _process(delta: float) -> void:
 			combo = false
 			play_action("high")
 			for child in get_children():
-				if child is Fly:
+				if child is Fly and combo_hold_timer >= child.combo_hold_needed:
 					child.attempt(Fly.WinAction.COMBO_RELEASE)
 		#fly.attempt(Fly.WinAction.COMBO_RELEASE)
 		return
@@ -73,21 +93,7 @@ func _process(delta: float) -> void:
 		#fly.attempt(Fly.WinAction.RIGHT)
 		
 		
-	spawn_time_remaining -= delta
-	if spawn_time_remaining <= 0:
-		spawn_time_remaining = spawn_interval
-		#spawn_interval *= spawn_acceleration
-		
-		var fly_type := FLY1
-		if rounds_won >= 10 :
-			fly_type = FLY3
-		elif rounds_won>= 3 :
-			fly_type = FLY2
-			
-		var fly := fly_type.instantiate()
-		add_child(fly)
-		fly.win.connect(win)
-		fly.fail.connect(fail)
+	
 		
 	
 func _on_anim_finished() -> void:
