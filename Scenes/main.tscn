@@ -63,7 +63,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("3_aa8k8")
 }],
 "loop": 0,
@@ -71,7 +71,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("4_kqrg6")
 }],
 "loop": 0,
@@ -90,7 +90,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("6_s8vy0")
 }],
 "loop": 0,
@@ -122,7 +122,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("10_xdkp6")
 }],
 "loop": 0,
@@ -130,7 +130,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("11_54nrm")
 }],
 "loop": 0,
@@ -138,7 +138,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("12_55jeb")
 }],
 "loop": 0,
@@ -157,7 +157,7 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("14_bv80c")
 }],
 "loop": 0,
@@ -189,7 +189,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("18_1semv")
 }],
 "loop": 0,
@@ -197,7 +197,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("19_2060n")
 }],
 "loop": 0,
@@ -205,7 +205,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("20_6ml46")
 }],
 "loop": 0,
@@ -224,7 +224,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("22_y86h7")
 }],
 "loop": 0,
@@ -256,7 +256,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("26_cblf0")
 }],
 "loop": 0,
@@ -264,7 +264,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("27_nay3j")
 }],
 "loop": 0,
@@ -272,7 +272,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("28_ovafv")
 }],
 "loop": 0,
@@ -291,7 +291,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("30_uv6w5")
 }],
 "loop": 0,
@@ -323,7 +323,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("34_sasc4")
 }],
 "loop": 0,
@@ -331,7 +331,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("35_pfx1i")
 }],
 "loop": 0,
@@ -358,7 +358,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("38_v1mrv")
 }],
 "loop": 0,
@@ -390,7 +390,7 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.7,
 "texture": ExtResource("42_1tvlp")
 }],
 "loop": 0,
@@ -406,4 +406,4 @@ spawn_interval = 5.0
 position = Vector2(576, 324)
 scale = Vector2(7.0800004, 7.280002)
 sprite_frames = SubResource("SpriteFrames_de01p")
-animation = &"verydying_right"
+animation = &"nosebleed_right"

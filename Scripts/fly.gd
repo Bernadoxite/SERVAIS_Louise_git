@@ -12,7 +12,7 @@ enum WinAction {LEFT, RIGHT, COMBO_RELEASE}
 @export var exit_time := 1.5
 @export var entry_points : Array[Vector2] = [Vector2(200,-30), Vector2(950,-30), Vector2(575,-30)]
 @export var landing_points : Array[Vector2] = [Vector2(500,275), Vector2(650,275), Vector2(575,280)]
-
+@export var presses_needed := 1
 
 var  response_time_remaining :=2.0
 var exit_time_remaining :=1.5
@@ -66,11 +66,13 @@ func _process(delta: float) -> void:
 	
 func attempt(action : WinAction) -> void :
 	if fly_movement == FlyMovement.LANDED :
-		if action == win_action : 
-			print ("Win")
-			win.emit()
-			fly_movement = FlyMovement.LEAVING
-			exit_time_remaining = 2
+		if action == win_action :
+			presses_needed -= 1  
+			if presses_needed <= 0 :     
+				print ("Win")
+				win.emit()
+				fly_movement = FlyMovement.LEAVING
+				exit_time_remaining = 2
 	
 
 #func restart() -> void:

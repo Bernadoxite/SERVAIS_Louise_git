@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://c1cn3stq76ajd"]
+
+[ext_resource type="Texture2D" uid="uid://drgriptifpe0n" path="res://Assets/Sprites/Fly/doom fly 1.png" id="1_opkpi"]
+[ext_resource type="Texture2D" uid="uid://dqy2a3h6xs5c2" path="res://Assets/Sprites/Fly/doom fly 2.png" id="2_qnlnq"]
+[ext_resource type="Texture2D" uid="uid://b3gu4mb0dj2wy" path="res://Assets/Sprites/Fly/doom fly 3.png" id="3_1uvbf"]
+[ext_resource type="Script" uid="uid://be3x7s0gregl2" path="res://Scripts/fly.gd" id="4_o4dyy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_de01p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_opkpi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qnlnq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1uvbf")
+}],
+"loop": 1,
+"name": &"flying",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qnlnq")
+}],
+"loop": 1,
+"name": &"landed",
+"speed": 5.0
+}]
+
+[node name="Fly" type="AnimatedSprite2D" unique_id=721523942]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_de01p")
+animation = &"landed"
+script = ExtResource("4_o4dyy")
+exit_time = 0.5
+presses_needed = 2
