@@ -165,15 +165,12 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 0.5,
+"duration": 1.0,
 "texture": ExtResource("16_2daye")
-}, {
-"duration": 0.02,
-"texture": ExtResource("15_ptfg5")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"fresh_low",
-"speed": 4.0
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -410,4 +407,3 @@ position = Vector2(576, 324)
 scale = Vector2(7.0800004, 7.280002)
 sprite_frames = SubResource("SpriteFrames_de01p")
 animation = &"fresh_low"
-frame_progress = 0.7090253
