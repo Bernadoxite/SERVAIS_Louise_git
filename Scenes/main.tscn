@@ -165,12 +165,15 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.5,
 "texture": ExtResource("16_2daye")
+}, {
+"duration": 0.02,
+"texture": ExtResource("15_ptfg5")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"fresh_low",
-"speed": 3.0
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -406,4 +409,5 @@ spawn_interval = 5.0
 position = Vector2(576, 324)
 scale = Vector2(7.0800004, 7.280002)
 sprite_frames = SubResource("SpriteFrames_de01p")
-animation = &"nosebleed_right"
+animation = &"fresh_low"
+frame_progress = 0.7090253

@@ -67,10 +67,13 @@ func _process(delta: float) -> void:
 	if combo == true :
 		if not Input.is_action_pressed("frown_left") and not Input.is_action_pressed("frown_right"): 
 			combo = false
-			play_action("high")
+			#play_action("high")
 			for child in get_children():
 				if child is Fly and combo_hold_timer >= child.combo_hold_needed:
 					child.attempt(Fly.WinAction.COMBO_RELEASE)
+					if child.fly_movement == Fly.FlyMovement.LEAVING : 
+						play_action("high")
+					else : play_action("neutral")
 		#fly.attempt(Fly.WinAction.COMBO_RELEASE)
 		return
 		
