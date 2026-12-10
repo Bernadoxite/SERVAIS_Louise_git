@@ -406,4 +406,4 @@ spawn_interval = 5.0
 position = Vector2(576, 324)
 scale = Vector2(7.0800004, 7.280002)
 sprite_frames = SubResource("SpriteFrames_de01p")
-animation = &"fresh_low"
+animation = &"cyclops"

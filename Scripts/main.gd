@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 		#spawn_interval *= spawn_acceleration
 		
 		var fly_type := FLY1
-		if rounds_won >= 10 :
+		if rounds_won >= 6 :
 			fly_type = FLY3
 		elif rounds_won>= 3 :
 			fly_type = FLY2
@@ -120,10 +120,10 @@ func play_action(action : String) -> void :
 func win() -> void:
 	rounds_won += 1
 	print("WINS : ", rounds_won)
-	if rounds_won > 15:
+	if rounds_won > 7:
 		if rounds_won % 2== 0:
 		#spawn_interval -= 0.5
-			spawn_interval = max(spawn_interval - 0.4, min_spawn_interval)
+			spawn_interval = max(spawn_interval - 0.3, min_spawn_interval)
 	
 		
 	
