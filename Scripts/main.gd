@@ -73,7 +73,7 @@ func _process(delta: float) -> void:
 					child.attempt(Fly.WinAction.COMBO_RELEASE)
 					if child.fly_movement == Fly.FlyMovement.LEAVING : 
 						play_action("high")
-					else : play_action("neutral")
+					#else : play_action("neutral")
 		#fly.attempt(Fly.WinAction.COMBO_RELEASE)
 		return
 		
@@ -123,7 +123,7 @@ func win() -> void:
 	if rounds_won > 7:
 		if rounds_won % 2== 0:
 		#spawn_interval -= 0.5
-			spawn_interval = max(spawn_interval - 0.3, min_spawn_interval)
+			spawn_interval = max(spawn_interval - 0.6, min_spawn_interval)
 	
 		
 	
@@ -141,6 +141,8 @@ func fail() -> void:
 	swatter.queue_free()
 	
 	state_index += 1
+	spawn_time_remaining = 5
+	
 	
 	if state_index >= states.size () : 
 		game_over = true
