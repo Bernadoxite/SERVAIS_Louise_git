@@ -19,8 +19,8 @@ const FLY1 = preload("res://scenes/fly1.tscn")
 const FLY2 = preload("res://scenes/fly2.tscn")
 const FLY3 = preload("res://scenes/fly3.tscn")
 
-@export var spawn_interval := 4.0 
-var spawn_time_remaining := 4.0
+@export var spawn_interval := 2.0 
+var spawn_time_remaining := 2.0
 @export var min_spawn_interval := 0.8
 
 func _ready() -> void:
@@ -134,6 +134,9 @@ func fail() -> void:
 	var swatter := SWATTER.instantiate()
 	add_child(swatter)
 	swatter.get_node("AnimationPlayer").play("swat")
+	for child in get_children():
+			if child is Fly:
+				child.queue_free()
 	await get_tree().create_timer(0.5).timeout
 	swatter.queue_free()
 	

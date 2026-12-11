@@ -73,11 +73,15 @@ func attempt(action : WinAction) -> void :
 			if action == WinAction.COMBO_RELEASE :
 				presses_needed = 1
 			presses_needed -= 1  
+		
 			if presses_needed <= 0 :     
 				print ("Win")
 				win.emit()
 				fly_movement = FlyMovement.LEAVING
 				exit_time_remaining = 2
+				
+			await get_tree().create_timer(1).timeout
+			presses_needed +=1
 	
 
 #func restart() -> void:
