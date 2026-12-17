@@ -56,6 +56,7 @@ func _process(delta: float) -> void:
 			fly_type = FLY2
 			
 		var fly := fly_type.instantiate()
+		
 
 		if tuto == true : 
 			fly.tuto = true
@@ -66,6 +67,10 @@ func _process(delta: float) -> void:
 		add_child(fly)
 		fly.win.connect(win)
 		fly.fail.connect(fail)
+		
+		
+		if state_index > 2:
+			fly.current_landing_point.y += 30.0
 	
 	if player.animation == states[state_index] + "_high" and player.is_playing():
 		return
