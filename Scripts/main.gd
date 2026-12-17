@@ -1,7 +1,10 @@
 extends Node2D
 
 @onready var player : AnimatedSprite2D = $Player
-@onready var swat : AudioStreamPlayer = $Swat
+#@onready var swat : AudioStreamPlayer = $Swat
+@onready var game_over_screen: CanvasLayer = $GameOverScreen
+@onready var score : Label = $GameOverScreen/VBoxContainer/Score
+@onready var retry : Button = $GameOverScreen/VBoxContainer/RETRY
 
 var combo = false
 var combo_hold_timer := 0.0
@@ -38,6 +41,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	
+	if game_over == true : 
+		return
+		
 	spawn_time_remaining -= delta
 	if spawn_time_remaining <= 0:
 		spawn_time_remaining = spawn_interval
@@ -60,9 +66,6 @@ func _process(delta: float) -> void:
 		add_child(fly)
 		fly.win.connect(win)
 		fly.fail.connect(fail)
-	
-	if game_over == true : 
-		return
 	
 	if player.animation == states[state_index] + "_high" and player.is_playing():
 		return
@@ -125,6 +128,10 @@ func _process(delta: float) -> void:
 		
 	
 func _on_anim_finished() -> void:
+	
+	if game_over == true :
+		return 
+		
 	if Input.is_action_pressed("frown_left") and Input.is_action_pressed("frown_right"):
 		combo = true
 		play_action("low")
@@ -177,7 +184,7 @@ func fail() -> void:
 	print("FAILS : ", rounds_lost)
 	
 	var swatter := SWATTER.instantiate()
-	swat.play()
+	#swat.play()
 	add_child(swatter)
 	swatter.get_node("AnimationPlayer").play("swat")
 	for child in get_children():
@@ -194,12 +201,22 @@ func fail() -> void:
 	
 	if state_index >= states.size () : 
 		game_over = true
+		if rounds_won == 1 :
+			score.text = "%d FLY" %rounds_won
+		else:
+			score.text = "%d FlIES" %rounds_won
+		game_over_screen.visible = true
+		retry.grab_focus()
 		print("GAME OVER")
 		print (rounds_won, " FLIES")
 		return
 		
-	
 
-	
-	
-	
+
+
+func _on_retry_pressed() -> void:
+	get_tree().reload_current_scene()
+
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()
