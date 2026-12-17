@@ -30,11 +30,16 @@ var win_action : WinAction = WinAction.LEFT
 var brow_low := false
 var brow_up := false
 
+@export var tuto := false
+@export var tuto_action := 0
+
 func _ready() -> void:
 	#restart()
-	
+	if tuto == true : 
+		win_action = tuto_action
+	else : 
+		win_action = WinAction.values().pick_random()
 	current_exit_point = entry_points.pick_random() 
-	win_action = WinAction.values().pick_random()
 	current_landing_point = landing_points[win_action] 
 	position = current_exit_point
 	response_time_remaining = response_time
@@ -55,7 +60,7 @@ func _process(delta: float) -> void:
 			if brow_low == true : 
 				position.y = current_landing_point.y + 15
 			elif brow_up == true :
-				position.y = current_landing_point.y - 10
+				position.y = current_landing_point.y - 15
 				brow_up = false
 			else : 
 				position = position.move_toward(current_landing_point, fly_speed * delta)

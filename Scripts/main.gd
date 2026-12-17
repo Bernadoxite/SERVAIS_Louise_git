@@ -15,6 +15,8 @@ var game_over := false
 var fails_in_a_row := 0
 
 var level := 1
+@export var tuto := false
+@export var tuto_action := 0
 
 const SWATTER = preload("res://scenes/swatter.tscn")
 
@@ -48,6 +50,13 @@ func _process(delta: float) -> void:
 			fly_type = FLY2
 			
 		var fly := fly_type.instantiate()
+
+		if tuto == true : 
+			fly.tuto = true
+			fly.tuto_action = tuto_action
+			fly.response_time = 999.0
+			spawn_time_remaining = 999.0
+			
 		add_child(fly)
 		fly.win.connect(win)
 		fly.fail.connect(fail)
@@ -134,14 +143,25 @@ func play_action(action : String) -> void :
 	player.play(states[state_index] + "_" + action)
 
 func win() -> void:
+	
+	if tuto == true : 
+		tuto_action += 1
+		if tuto_action ==3 : 
+			print ("tuto completed")
+			await get_tree().create_timer(1).timeout
+			get_tree().change_scene_to_file("res://scenes/main.tscn")
+		else : 
+			spawn_time_remaining = 1.0 
+		return
+		
 	rounds_won += 1
 	fails_in_a_row = 0 
 	print("WINS : ", rounds_won)
-	if rounds_won == 18 and level == 2 :
+	if rounds_won == 20 and level == 2 :
 		level = 3
 		spawn_interval = 3
 		spawn_time_remaining = 6.0
-	elif rounds_won == 6 and level == 1 :
+	elif rounds_won == 10 and level == 1 :
 		level = 2
 		spawn_interval = 3
 		spawn_time_remaining = 6.0
@@ -174,6 +194,7 @@ func fail() -> void:
 	if state_index >= states.size () : 
 		game_over = true
 		print("GAME OVER")
+		print (rounds_won, " FLIES")
 		return
 		
 	
