@@ -82,7 +82,8 @@ func attempt(action : WinAction) -> void :
 				
 			await get_tree().create_timer(1).timeout
 			presses_needed +=1
-		
+		else :
+			response_time_remaining -= 0.3
 	
 
 #func restart() -> void:
