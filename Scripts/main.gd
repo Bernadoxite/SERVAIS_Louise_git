@@ -69,8 +69,8 @@ func _process(delta: float) -> void:
 		fly.fail.connect(fail)
 		
 		
-		if state_index > 2:
-			fly.current_landing_point.y += 30.0
+		if state_index >= 2:
+			fly.current_landing_point.y += 40.0
 	
 	if player.animation == states[state_index] + "_high" and player.is_playing():
 		return

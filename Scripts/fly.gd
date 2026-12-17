@@ -63,7 +63,7 @@ func _process(delta: float) -> void:
 			
 			
 			if brow_low == true : 
-				position.y = current_landing_point.y + 25
+				position.y = current_landing_point.y + 20
 			elif brow_up == true :
 				position.y = current_landing_point.y - 15
 				brow_up = false
