@@ -1,7 +1,7 @@
 extends Node2D
 
 @onready var player : AnimatedSprite2D = $Player
-#@onready var fly: AnimatedSprite2D = $Fly 
+@onready var swat : AudioStreamPlayer = $Swat
 
 var combo = false
 var combo_hold_timer := 0.0
@@ -177,6 +177,7 @@ func fail() -> void:
 	print("FAILS : ", rounds_lost)
 	
 	var swatter := SWATTER.instantiate()
+	swat.play()
 	add_child(swatter)
 	swatter.get_node("AnimationPlayer").play("swat")
 	for child in get_children():

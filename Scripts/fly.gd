@@ -7,6 +7,8 @@ signal fail
 
 enum WinAction {LEFT, RIGHT, COMBO_RELEASE}
 
+@onready var bzz : AudioStreamPlayer = $Bzz
+
 @export var fly_speed := 400
 @export var response_time := 1.5
 @export var exit_time := 1.5
@@ -49,12 +51,14 @@ func _process(delta: float) -> void:
 	match fly_movement : 
 		FlyMovement.COMING : 
 			play("flying")
+			bzz.play()
 			position = position.move_toward(current_landing_point, fly_speed * delta)
 			if position == current_landing_point : 
 				fly_movement = FlyMovement.LANDED
 	
 		FlyMovement.LANDED: 
 			play("landed")
+			bzz.stop()
 			
 			
 			if brow_low == true : 
@@ -78,6 +82,7 @@ func _process(delta: float) -> void:
 				
 		FlyMovement.LEAVING : 
 			play("flying")
+			bzz.play()
 			position = position.move_toward(current_exit_point, fly_speed * delta)
 			exit_time_remaining -=delta
 			if exit_time_remaining <= 0:

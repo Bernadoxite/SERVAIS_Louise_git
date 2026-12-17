@@ -37,3 +37,5 @@ animation = &"landed"
 script = ExtResource("4_bkume")
 exit_time = 0.5
 combo_hold_needed = 0.1
+
+[node name="Bzz" type="AudioStreamPlayer2D" parent="." unique_id=302500736]

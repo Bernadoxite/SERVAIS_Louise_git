@@ -407,3 +407,5 @@ position = Vector2(576, 324)
 scale = Vector2(7.0800004, 7.280002)
 sprite_frames = SubResource("SpriteFrames_de01p")
 animation = &"cyclops"
+
+[node name="Swat" type="AudioStreamPlayer2D" parent="." unique_id=268299207]
