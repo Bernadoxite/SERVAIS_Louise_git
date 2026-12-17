@@ -27,6 +27,9 @@ var current_exit_point := Vector2.ZERO
 var current_landing_point := Vector2.ZERO
 var win_action : WinAction = WinAction.LEFT
 
+var brow_low := false
+var brow_up := false
+
 func _ready() -> void:
 	#restart()
 	
@@ -47,6 +50,15 @@ func _process(delta: float) -> void:
 	
 		FlyMovement.LANDED: 
 			play("landed")
+			
+			
+			if brow_low == true : 
+				position.y = current_landing_point.y + 15
+			elif brow_up == true :
+				position.y = current_landing_point.y - 10
+				brow_up = false
+			else : 
+				position = position.move_toward(current_landing_point, fly_speed * delta)
 			response_time_remaining -= delta
 			if response_time_remaining <= 0:
 					print ("Fail")
@@ -79,6 +91,9 @@ func attempt(action : WinAction) -> void :
 				win.emit()
 				fly_movement = FlyMovement.LEAVING
 				exit_time_remaining = 2
+				if action == WinAction.COMBO_RELEASE :
+					current_exit_point = entry_points[2]
+					fly_speed = fly_speed * 3.0 
 				
 			await get_tree().create_timer(1).timeout
 			presses_needed +=1

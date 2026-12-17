@@ -31,10 +31,11 @@ animations = [{
 }]
 
 [node name="Fly" type="AnimatedSprite2D" unique_id=721523942]
-scale = Vector2(7, 7)
+scale = Vector2(8, 8)
 sprite_frames = SubResource("SpriteFrames_de01p")
 animation = &"landed"
 script = ExtResource("4_shd53")
+response_time = 2.0
 exit_time = 0.5
 presses_needed = 3
 combo_hold_needed = 0.1

@@ -14,6 +14,8 @@ var rounds_lost := 0
 var game_over := false
 var fails_in_a_row := 0
 
+var level := 1
+
 const SWATTER = preload("res://scenes/swatter.tscn")
 
 const FLY1 = preload("res://scenes/fly1.tscn")
@@ -40,9 +42,9 @@ func _process(delta: float) -> void:
 		#spawn_interval *= spawn_acceleration
 		
 		var fly_type := FLY1
-		if rounds_won >= 12 :
+		if level == 3 :
 			fly_type = FLY3
-		elif rounds_won>= 6 :
+		if level == 2:
 			fly_type = FLY2
 			
 		var fly := fly_type.instantiate()
@@ -57,6 +59,9 @@ func _process(delta: float) -> void:
 		return
 		
 	if Input.is_action_pressed("frown_left") and Input.is_action_pressed("frown_right") :
+		for child in get_children():
+			if child is Fly and child.fly_movement == Fly.FlyMovement.LANDED:
+				child.brow_low = true
 		if combo == false:
 			combo = true
 			combo_hold_timer = 0.0
@@ -70,8 +75,10 @@ func _process(delta: float) -> void:
 			combo = false
 			#play_action("high")
 			for child in get_children():
-				if child is Fly and combo_hold_timer >= child.combo_hold_needed:
-					child.attempt(Fly.WinAction.COMBO_RELEASE)
+				if child is Fly :
+					child.brow_low = false
+					if combo_hold_timer >= child.combo_hold_needed:
+						child.attempt(Fly.WinAction.COMBO_RELEASE)
 					if child.fly_movement == Fly.FlyMovement.LEAVING : 
 						play_action("high")
 					#else : play_action("neutral")
@@ -80,20 +87,28 @@ func _process(delta: float) -> void:
 		
 	if Input.is_action_just_pressed("frown_left"):
 		play_action("left")
+		for child in get_children():
+				if child is Fly :
+					child.brow_up = true
 	elif Input.is_action_just_pressed("frown_right"):
 		play_action("right")
+		for child in get_children():
+				if child is Fly :
+					child.brow_up = true
 		
 	if Input.is_action_just_released("frown_left"):
 		#play_action("left")
 		for child in get_children():
 			if child is Fly:
 				child.attempt(Fly.WinAction.LEFT)
+				child.brow_up = false
 		#fly.attempt(Fly.WinAction.LEFT)
 	elif Input.is_action_just_released("frown_right"):
 		#play_action("right")
 		for child in get_children():
 			if child is Fly:
 				child.attempt(Fly.WinAction.RIGHT)
+				child.brow_up = false
 		#fly.attempt(Fly.WinAction.RIGHT)
 		
 		
@@ -122,11 +137,18 @@ func win() -> void:
 	rounds_won += 1
 	fails_in_a_row = 0 
 	print("WINS : ", rounds_won)
-	#if rounds_won > 7:
-		#if rounds_won % 2== 0:
-		#spawn_interval -= 0.5
-			#spawn_interval = max(spawn_interval - 0.6, min_spawn_interval)
-	spawn_interval = max(spawn_interval - 0.08, min_spawn_interval)
+	if rounds_won == 18 and level == 2 :
+		level = 3
+		spawn_interval = 3
+		spawn_time_remaining = 6.0
+	elif rounds_won == 6 and level == 1 :
+		level = 2
+		spawn_interval = 3
+		spawn_time_remaining = 6.0
+	else :
+		spawn_interval = max(spawn_interval * 0.95, min_spawn_interval)
+
+	
 	
 	
 func fail() -> void:
@@ -144,9 +166,9 @@ func fail() -> void:
 	swatter.queue_free()
 	
 	state_index += 1
-	spawn_time_remaining = 5
+	spawn_time_remaining = 3
 	if fails_in_a_row >= 2:
-		spawn_time_remaining = spawn_time_remaining + 2.0
+		spawn_time_remaining = spawn_time_remaining + 1.0
 	
 	
 	if state_index >= states.size () : 
