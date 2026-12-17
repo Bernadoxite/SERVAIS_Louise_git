@@ -12,6 +12,7 @@ var state_index := 0
 var rounds_won := 0
 var rounds_lost := 0
 var game_over := false
+var fails_in_a_row := 0
 
 const SWATTER = preload("res://scenes/swatter.tscn")
 
@@ -20,8 +21,8 @@ const FLY2 = preload("res://scenes/fly2.tscn")
 const FLY3 = preload("res://scenes/fly3.tscn")
 
 @export var spawn_interval := 2.0 
-var spawn_time_remaining := 2.0
 @export var min_spawn_interval := 0.8
+var spawn_time_remaining := 2.0
 
 func _ready() -> void:
 	#fly.win.connect(win)
@@ -39,9 +40,9 @@ func _process(delta: float) -> void:
 		#spawn_interval *= spawn_acceleration
 		
 		var fly_type := FLY1
-		if rounds_won >= 6 :
+		if rounds_won >= 12 :
 			fly_type = FLY3
-		elif rounds_won>= 3 :
+		elif rounds_won>= 6 :
 			fly_type = FLY2
 			
 		var fly := fly_type.instantiate()
@@ -119,16 +120,18 @@ func play_action(action : String) -> void :
 
 func win() -> void:
 	rounds_won += 1
+	fails_in_a_row = 0 
 	print("WINS : ", rounds_won)
-	if rounds_won > 7:
-		if rounds_won % 2== 0:
+	#if rounds_won > 7:
+		#if rounds_won % 2== 0:
 		#spawn_interval -= 0.5
-			spawn_interval = max(spawn_interval - 0.6, min_spawn_interval)
+			#spawn_interval = max(spawn_interval - 0.6, min_spawn_interval)
+	spawn_interval = max(spawn_interval - 0.08, min_spawn_interval)
 	
-		
 	
 func fail() -> void:
 	rounds_lost += 1
+	fails_in_a_row += 1
 	print("FAILS : ", rounds_lost)
 	
 	var swatter := SWATTER.instantiate()
@@ -142,6 +145,8 @@ func fail() -> void:
 	
 	state_index += 1
 	spawn_time_remaining = 5
+	if fails_in_a_row >= 2:
+		spawn_time_remaining = spawn_time_remaining + 2.0
 	
 	
 	if state_index >= states.size () : 
