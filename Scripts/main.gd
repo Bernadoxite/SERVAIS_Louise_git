@@ -168,7 +168,7 @@ func win() -> void:
 		level = 3
 		spawn_interval = 3
 		spawn_time_remaining = 6.0
-	elif rounds_won == 10 and level == 1 :
+	elif rounds_won == 6 and level == 1 :
 		level = 2
 		spawn_interval = 3
 		spawn_time_remaining = 6.0
@@ -204,7 +204,7 @@ func fail() -> void:
 		if rounds_won == 1 :
 			score.text = "%d FLY" %rounds_won
 		else:
-			score.text = "%d FlIES" %rounds_won
+			score.text = "%d FLIES" %rounds_won
 		game_over_screen.visible = true
 		retry.grab_focus()
 		print("GAME OVER")

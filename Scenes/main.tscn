@@ -398,28 +398,11 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="FontVariation" id="FontVariation_ptfg5"]
+[sub_resource type="SystemFont" id="SystemFont_kwxat"]
+font_names = PackedStringArray("Arial")
 
-[sub_resource type="FontFile" id="FontFile_aa8k8"]
-cache/0/variation_coordinates = {}
-cache/0/face_index = 0
-cache/0/embolden = 0.0
-cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
-cache/0/spacing_top = 0
-cache/0/spacing_bottom = 0
-cache/0/spacing_space = 0
-cache/0/spacing_glyph = 0
-cache/0/baseline_offset = 0.0
-cache/0/16/0/ascent = 0.0
-cache/0/16/0/descent = 0.0
-cache/0/16/0/underline_position = 0.0
-cache/0/16/0/underline_thickness = 0.0
-cache/0/16/0/scale = 1.0
-cache/0/75/0/ascent = 0.0
-cache/0/75/0/descent = 0.0
-cache/0/75/0/underline_position = 0.0
-cache/0/75/0/underline_thickness = 0.0
-cache/0/75/0/scale = 1.0
+[sub_resource type="SystemFont" id="SystemFont_aa8k8"]
+font_names = PackedStringArray("Arial")
 
 [node name="Main" type="Node2D" unique_id=252647751]
 script = ExtResource("1_kwxat")
@@ -455,19 +438,25 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 20
 alignment = 1
 
 [node name="GAME OVER" type="Label" parent="GameOverScreen/VBoxContainer" unique_id=1571936845]
 layout_mode = 2
+size_flags_vertical = 1
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -75)
 theme_override_colors/font_color = Color(0.9198697, 0.018867783, 0.017458756, 1)
-theme_override_fonts/font = SubResource("FontVariation_ptfg5")
-theme_override_font_sizes/font_size = 65
+theme_override_fonts/font = SubResource("SystemFont_kwxat")
+theme_override_font_sizes/font_size = 90
 text = "GAME OVER"
 
 [node name="Score" type="Label" parent="GameOverScreen/VBoxContainer" unique_id=549840880]
 layout_mode = 2
-theme_override_fonts/font = SubResource("FontFile_aa8k8")
-theme_override_font_sizes/font_size = 75
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -50)
+theme_override_fonts/font = SubResource("SystemFont_aa8k8")
+theme_override_font_sizes/font_size = 80
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -476,6 +465,8 @@ autowrap_mode = 2
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.9254902, 0.9764706, 0, 1)
+theme_override_colors/font_focus_color = Color(0.9254902, 0.9764706, 0, 1)
+theme_override_font_sizes/font_size = 22
 action_mode = 0
 text = "RETRY"
 
@@ -483,6 +474,8 @@ text = "RETRY"
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.9254902, 0.9764706, 0, 1)
+theme_override_colors/font_focus_color = Color(0.9254902, 0.9764706, 0, 1)
+theme_override_font_sizes/font_size = 22
 text = "QUIT"
 
 [connection signal="pressed" from="GameOverScreen/VBoxContainer/RETRY" to="." method="_on_retry_pressed"]
