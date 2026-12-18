@@ -42,8 +42,8 @@ combo_hold_needed = 0.1
 
 [node name="Bzz" type="AudioStreamPlayer2D" parent="." unique_id=302500736]
 stream = ExtResource("5_ojew2")
-volume_db = 24.0
+volume_db = -6.0
 
 [node name="Boing" type="AudioStreamPlayer2D" parent="." unique_id=362715892]
 stream = ExtResource("6_q2t0j")
-volume_db = 24.0
+volume_db = 12.0

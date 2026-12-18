@@ -2,9 +2,8 @@ extends Node2D
 
 @onready var player : AnimatedSprite2D = $Player
 
-#@onready var frt : AudioStreamPlayer = $Frt
-#@onready var boing : AudioStreamPlayer = $Boing
-#@onready var bzz : AudioStreamPlayer2D = $Bzz
+@onready var frt : AudioStreamPlayer2D = $Frt
+@onready var swat : AudioStreamPlayer2D = $Swat
 #@onready var gameover : AudioStreamPlayer = $GameOver
 
 @onready var game_over_screen: CanvasLayer = $GameOverScreen
@@ -87,7 +86,8 @@ func _process(delta: float) -> void:
 			combo = true
 			combo_hold_timer = 0.0
 			play_action("low") 
-			#frt.play()
+			frt.stop()
+			
 		else : 
 			combo_hold_timer += delta
 		return
@@ -108,7 +108,7 @@ func _process(delta: float) -> void:
 		
 	if Input.is_action_just_pressed("frown_left"):
 		play_action("left")
-		#frt.play()
+		frt.play()
 		
 		for child in get_children():
 				if child is Fly :
@@ -116,7 +116,7 @@ func _process(delta: float) -> void:
 					
 	elif Input.is_action_just_pressed("frown_right"):
 		play_action("right")
-		#frt.play()
+		frt.play()
 		
 		for child in get_children():
 				if child is Fly :
@@ -149,6 +149,7 @@ func _on_anim_finished() -> void:
 	if Input.is_action_pressed("frown_left") and Input.is_action_pressed("frown_right"):
 		combo = true
 		play_action("low")
+		
 	
 	else:
 		play_action("neutral")
@@ -195,12 +196,14 @@ func fail() -> void:
 	print("FAILS : ", rounds_lost)
 	
 	var swatter := SWATTER.instantiate()
-	#swat.play()
 	add_child(swatter)
 	swatter.get_node("AnimationPlayer").play("swat")
 	for child in get_children():
 			if child is Fly:
 				child.queue_free()
+	await get_tree().create_timer(0.1).timeout
+	if not swat.playing:
+		swat.play()
 	await get_tree().create_timer(0.5).timeout
 	swatter.queue_free()
 	
@@ -211,13 +214,20 @@ func fail() -> void:
 	
 	
 	if state_index >= states.size () : 
+		
+		
 		game_over = true
+		await get_tree().create_timer(0.5).timeout
+		
 		if rounds_won == 1 :
 			score.text = "%d FLY" %rounds_won
 		else:
 			score.text = "%d FLIES" %rounds_won
 		game_over_screen.visible = true
+	
 		retry.grab_focus()
+		if not swat.playing:
+			swat.play()
 		#gameover.play()
 		print("GAME OVER")
 		print (rounds_won, " FLIES")

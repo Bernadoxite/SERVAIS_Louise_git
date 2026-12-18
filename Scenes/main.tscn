@@ -43,6 +43,9 @@
 [ext_resource type="Texture2D" uid="uid://bp5oqnaou2412" path="res://Assets/Sprites/Player/verydying_middle.png" id="40_qnggo"]
 [ext_resource type="Texture2D" uid="uid://urwk0v773bwx" path="res://Assets/Sprites/Player/verydying_neutral.png" id="41_tab3y"]
 [ext_resource type="Texture2D" uid="uid://cvm6c4cx8pr1i" path="res://Assets/Sprites/Player/verydying_right.png" id="42_1tvlp"]
+[ext_resource type="AudioStream" uid="uid://besl4v5d362ie" path="res://Assets/sourci.wav" id="44_aa8k8"]
+[ext_resource type="AudioStream" uid="uid://dtj6nlfd0xhe1" path="res://Assets/tapette.wav" id="44_kqrg6"]
+[ext_resource type="Texture2D" uid="uid://cmcd3squu4eqa" path="res://Assets/Sprites/doom-over_0000_Layer-9.png" id="46_nwwfm"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_de01p"]
 animations = [{
@@ -398,9 +401,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="SystemFont" id="SystemFont_kwxat"]
-font_names = PackedStringArray("Arial")
-
 [sub_resource type="SystemFont" id="SystemFont_aa8k8"]
 font_names = PackedStringArray("Arial")
 
@@ -422,8 +422,11 @@ sprite_frames = SubResource("SpriteFrames_de01p")
 animation = &"cyclops"
 
 [node name="Swat" type="AudioStreamPlayer2D" parent="." unique_id=268299207]
+stream = ExtResource("44_kqrg6")
 
 [node name="Frt" type="AudioStreamPlayer2D" parent="." unique_id=677190622]
+stream = ExtResource("44_aa8k8")
+volume_db = -12.0
 
 [node name="GameOver" type="AudioStreamPlayer2D" parent="." unique_id=2044745929]
 
@@ -452,15 +455,11 @@ grow_vertical = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="GAME OVER" type="Label" parent="GameOverScreen/VBoxContainer" unique_id=1571936845]
+[node name="GAME OVER" type="TextureRect" parent="GameOverScreen/VBoxContainer" unique_id=764864683]
 layout_mode = 2
-size_flags_vertical = 1
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, -75)
-theme_override_colors/font_color = Color(0.9198697, 0.018867783, 0.017458756, 1)
-theme_override_fonts/font = SubResource("SystemFont_kwxat")
-theme_override_font_sizes/font_size = 90
-text = "GAME OVER"
+texture = ExtResource("46_nwwfm")
 
 [node name="Score" type="Label" parent="GameOverScreen/VBoxContainer" unique_id=549840880]
 layout_mode = 2

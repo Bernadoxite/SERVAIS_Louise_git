@@ -43,6 +43,7 @@
 [ext_resource type="Texture2D" uid="uid://bp5oqnaou2412" path="res://Assets/Sprites/Player/verydying_middle.png" id="41_0a1rv"]
 [ext_resource type="Texture2D" uid="uid://urwk0v773bwx" path="res://Assets/Sprites/Player/verydying_neutral.png" id="42_2ap3h"]
 [ext_resource type="Texture2D" uid="uid://cvm6c4cx8pr1i" path="res://Assets/Sprites/Player/verydying_right.png" id="43_sc8mf"]
+[ext_resource type="AudioStream" uid="uid://besl4v5d362ie" path="res://Assets/sourci.wav" id="44_jy4qu"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_de01p"]
 animations = [{
@@ -415,3 +416,7 @@ position = Vector2(576, 324)
 scale = Vector2(7.0800004, 7.280002)
 sprite_frames = SubResource("SpriteFrames_de01p")
 animation = &"cyclops"
+
+[node name="Frt" type="AudioStreamPlayer2D" parent="." unique_id=1880073215]
+stream = ExtResource("44_jy4qu")
+volume_db = -12.0
