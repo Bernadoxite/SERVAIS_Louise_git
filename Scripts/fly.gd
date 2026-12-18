@@ -20,8 +20,7 @@ enum WinAction {LEFT, RIGHT, COMBO_RELEASE}
 
 
 var  response_time_remaining :=2.0
-var exit_time_remaining :=1
-
+var exit_time_remaining :=2
 
 enum FlyMovement {COMING, LANDED, LEAVING, STAYING}
 var fly_movement := FlyMovement.COMING

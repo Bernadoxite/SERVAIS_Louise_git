@@ -37,7 +37,6 @@ sprite_frames = SubResource("SpriteFrames_de01p")
 animation = &"landed"
 script = ExtResource("4_shd53")
 response_time = 2.5
-exit_time = 0.5
 presses_needed = 3
 combo_hold_needed = 0.1
 

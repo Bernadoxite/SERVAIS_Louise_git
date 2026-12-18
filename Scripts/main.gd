@@ -4,7 +4,7 @@ extends Node2D
 
 #@onready var frt : AudioStreamPlayer = $Frt
 #@onready var boing : AudioStreamPlayer = $Boing
-@onready var bzz : AudioStreamPlayer2D = $Bzz
+#@onready var bzz : AudioStreamPlayer2D = $Bzz
 #@onready var gameover : AudioStreamPlayer = $GameOver
 
 @onready var game_over_screen: CanvasLayer = $GameOverScreen

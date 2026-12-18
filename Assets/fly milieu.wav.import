@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dj141y3xf7536"
+path="res://.godot/imported/fly milieu.wav-f19af0b176b5eb16656fa707db224ab8.sample"
+
+[deps]
+
+source_file="res://Assets/fly milieu.wav"
+dest_files=["res://.godot/imported/fly milieu.wav-f19af0b176b5eb16656fa707db224ab8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b3gu4mb0dj2wy" path="res://Assets/Sprites/Fly/doom fly 3.png" id="3_q2t0j"]
 [ext_resource type="Script" uid="uid://be3x7s0gregl2" path="res://Scripts/fly.gd" id="4_bkume"]
 [ext_resource type="AudioStream" uid="uid://c6ohnucphmont" path="res://Assets/fly.wav" id="5_ojew2"]
+[ext_resource type="AudioStream" uid="uid://dj141y3xf7536" path="res://Assets/fly milieu.wav" id="6_q2t0j"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_de01p"]
 animations = [{
@@ -36,9 +37,12 @@ scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_de01p")
 animation = &"landed"
 script = ExtResource("4_bkume")
-exit_time = 0.5
 combo_hold_needed = 0.1
 
 [node name="Bzz" type="AudioStreamPlayer2D" parent="." unique_id=302500736]
 stream = ExtResource("5_ojew2")
+volume_db = 24.0
+
+[node name="Boing" type="AudioStreamPlayer2D" parent="." unique_id=362715892]
+stream = ExtResource("6_q2t0j")
 volume_db = 24.0
