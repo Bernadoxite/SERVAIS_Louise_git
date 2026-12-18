@@ -39,3 +39,5 @@ response_time = 2.0
 exit_time = 0.5
 presses_needed = 2
 combo_hold_needed = 0.1
+
+[node name="Bzz" type="AudioStreamPlayer2D" parent="." unique_id=2135165387]

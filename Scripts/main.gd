@@ -104,18 +104,20 @@ func _process(delta: float) -> void:
 					if child.fly_movement == Fly.FlyMovement.LEAVING : 
 						play_action("high")
 						#boing.play()
-					
 		return
 		
 	if Input.is_action_just_pressed("frown_left"):
 		play_action("left")
 		#frt.play()
+		
 		for child in get_children():
 				if child is Fly :
 					child.brow_up = true
+					
 	elif Input.is_action_just_pressed("frown_right"):
 		play_action("right")
 		#frt.play()
+		
 		for child in get_children():
 				if child is Fly :
 					child.brow_up = true
