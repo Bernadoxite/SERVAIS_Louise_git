@@ -1,7 +1,12 @@
 extends Node2D
 
 @onready var player : AnimatedSprite2D = $Player
-#@onready var swat : AudioStreamPlayer = $Swat
+
+#@onready var frt : AudioStreamPlayer = $Frt
+#@onready var boing : AudioStreamPlayer = $Boing
+#@onready var bzz : AudioStreamPlayer = $Bzz
+#@onready var gameover : AudioStreamPlayer = $GameOver
+
 @onready var game_over_screen: CanvasLayer = $GameOverScreen
 @onready var score : Label = $GameOverScreen/VBoxContainer/Score
 @onready var retry : Button = $GameOverScreen/VBoxContainer/RETRY
@@ -18,6 +23,7 @@ var game_over := false
 var fails_in_a_row := 0
 
 var level := 1
+
 @export var tuto := false
 @export var tuto_action := 0
 
@@ -32,8 +38,7 @@ const FLY3 = preload("res://scenes/fly3.tscn")
 var spawn_time_remaining := 2.0
 
 func _ready() -> void:
-	#fly.win.connect(win)
-	#fly.fail.connect(fail)
+	
 	player.animation_finished.connect(_on_anim_finished)
 	play_action("neutral")
 	
@@ -47,7 +52,6 @@ func _process(delta: float) -> void:
 	spawn_time_remaining -= delta
 	if spawn_time_remaining <= 0:
 		spawn_time_remaining = spawn_interval
-		#spawn_interval *= spawn_acceleration
 		
 		var fly_type := FLY1
 		if level == 3 :
@@ -83,6 +87,7 @@ func _process(delta: float) -> void:
 			combo = true
 			combo_hold_timer = 0.0
 			play_action("low") 
+			#frt.play()
 		else : 
 			combo_hold_timer += delta
 		return
@@ -90,7 +95,7 @@ func _process(delta: float) -> void:
 	if combo == true :
 		if not Input.is_action_pressed("frown_left") and not Input.is_action_pressed("frown_right"): 
 			combo = false
-			#play_action("high")
+			
 			for child in get_children():
 				if child is Fly :
 					child.brow_low = false
@@ -98,35 +103,37 @@ func _process(delta: float) -> void:
 						child.attempt(Fly.WinAction.COMBO_RELEASE)
 					if child.fly_movement == Fly.FlyMovement.LEAVING : 
 						play_action("high")
-					#else : play_action("neutral")
-		#fly.attempt(Fly.WinAction.COMBO_RELEASE)
+						#boing.play()
+					
 		return
 		
 	if Input.is_action_just_pressed("frown_left"):
 		play_action("left")
+		#frt.play()
 		for child in get_children():
 				if child is Fly :
 					child.brow_up = true
 	elif Input.is_action_just_pressed("frown_right"):
 		play_action("right")
+		#frt.play()
 		for child in get_children():
 				if child is Fly :
 					child.brow_up = true
 		
 	if Input.is_action_just_released("frown_left"):
-		#play_action("left")
+		
 		for child in get_children():
 			if child is Fly:
 				child.attempt(Fly.WinAction.LEFT)
 				child.brow_up = false
-		#fly.attempt(Fly.WinAction.LEFT)
+		
 	elif Input.is_action_just_released("frown_right"):
 		#play_action("right")
 		for child in get_children():
 			if child is Fly:
 				child.attempt(Fly.WinAction.RIGHT)
 				child.brow_up = false
-		#fly.attempt(Fly.WinAction.RIGHT)
+		
 		
 		
 	
@@ -140,10 +147,7 @@ func _on_anim_finished() -> void:
 	if Input.is_action_pressed("frown_left") and Input.is_action_pressed("frown_right"):
 		combo = true
 		play_action("low")
-	#elif Input.is_action_pressed("frown_left"):
-		#play_action("left")
-	#elif Input.is_action_pressed("frown_right"):
-		#play_action("right")
+	
 	else:
 		play_action("neutral")
 		
@@ -212,6 +216,7 @@ func fail() -> void:
 			score.text = "%d FLIES" %rounds_won
 		game_over_screen.visible = true
 		retry.grab_focus()
+		#gameover.play()
 		print("GAME OVER")
 		print (rounds_won, " FLIES")
 		return

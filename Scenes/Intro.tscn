@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cklnqcods4kls"]
+
+[ext_resource type="Script" uid="uid://qxy7pmqfd2x" path="res://Scripts/intro.gd" id="1_3edat"]
+
+[node name="Node2D" type="Node2D" unique_id=2000488989]
+script = ExtResource("1_3edat")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=229761351]
+offset_right = 1152.0
+offset_bottom = 648.0
+autoplay = true
+
+[connection signal="finished" from="VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]

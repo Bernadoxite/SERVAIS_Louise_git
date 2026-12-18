@@ -416,6 +416,12 @@ animation = &"cyclops"
 
 [node name="Swat" type="AudioStreamPlayer2D" parent="." unique_id=268299207]
 
+[node name="Frt" type="AudioStreamPlayer2D" parent="." unique_id=677190622]
+
+[node name="Boing" type="AudioStreamPlayer2D" parent="." unique_id=2082261797]
+
+[node name="GameOver" type="AudioStreamPlayer2D" parent="." unique_id=2044745929]
+
 [node name="GameOverScreen" type="CanvasLayer" parent="." unique_id=1859515200]
 visible = false
 

@@ -110,15 +110,3 @@ func attempt(action : WinAction) -> void :
 			presses_needed +=1
 		else :
 			response_time_remaining -= 0.3
-	
-
-#func restart() -> void:
-	#win_action = WinAction.values().pick_random()
-	#current_landing_point = landing_points[win_action]
-	#current_exit_point = exit_points[win_action]
-	#
-	#position = current_exit_point
-	#fly_movement = FlyMovement.COMING
-	#response_time_remaining = response_time
-	#restart_time_remaining = restart_time
-	#
