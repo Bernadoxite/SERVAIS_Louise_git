@@ -408,6 +408,13 @@ font_names = PackedStringArray("Arial")
 script = ExtResource("1_kwxat")
 spawn_interval = 5.0
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=543856033]
+offset_top = 2.0
+offset_right = 1152.0
+offset_bottom = 646.0
+mouse_filter = 2
+color = Color(0.16862746, 0.16862746, 0.16862746, 1)
+
 [node name="Player" type="AnimatedSprite2D" parent="." unique_id=135327520]
 position = Vector2(576, 324)
 scale = Vector2(7.0800004, 7.280002)
