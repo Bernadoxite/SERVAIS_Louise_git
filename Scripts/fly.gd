@@ -112,7 +112,7 @@ func attempt(action : WinAction) -> void :
 				print ("Win")
 				win.emit()
 				fly_movement = FlyMovement.LEAVING
-				exit_time_remaining = 100
+				exit_time_remaining = 200
 				
 				if action == WinAction.COMBO_RELEASE :
 					if not boing.playing:

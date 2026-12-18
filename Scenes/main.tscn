@@ -419,7 +419,7 @@ color = Color(0.16862746, 0.16862746, 0.16862746, 1)
 position = Vector2(576, 324)
 scale = Vector2(7.0800004, 7.280002)
 sprite_frames = SubResource("SpriteFrames_de01p")
-animation = &"cyclops"
+animation = &"fresh_neutral"
 
 [node name="Swat" type="AudioStreamPlayer2D" parent="." unique_id=268299207]
 stream = ExtResource("44_kqrg6")

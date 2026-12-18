@@ -39,6 +39,11 @@ var spawn_time_remaining := 2.0
 func _ready() -> void:
 	
 	player.animation_finished.connect(_on_anim_finished)
+	await get_tree().create_timer(0.3).timeout
+	play_action("left")
+	await get_tree().create_timer(0.5).timeout
+	play_action("right")
+	await get_tree().create_timer(0.2).timeout
 	play_action("neutral")
 	
 	
@@ -47,8 +52,10 @@ func _process(delta: float) -> void:
 	
 	if game_over == true : 
 		return
-		
+			
 	spawn_time_remaining -= delta
+	
+	
 	if spawn_time_remaining <= 0:
 		spawn_time_remaining = spawn_interval
 		
@@ -62,11 +69,13 @@ func _process(delta: float) -> void:
 		
 
 		if tuto == true : 
+			
 			fly.tuto = true
 			fly.tuto_action = tuto_action
 			fly.response_time = 999.0
 			spawn_time_remaining = 999.0
-			
+		
+		
 		add_child(fly)
 		fly.win.connect(win)
 		fly.fail.connect(fail)
