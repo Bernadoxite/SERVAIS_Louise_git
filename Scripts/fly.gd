@@ -8,6 +8,7 @@ signal fail
 enum WinAction {LEFT, RIGHT, COMBO_RELEASE}
 
 @onready var bzz : AudioStreamPlayer2D = $Bzz
+@onready var boing : AudioStreamPlayer2D = $Boing
 
 @export var fly_speed := 400
 @export var response_time := 1.5
@@ -89,8 +90,7 @@ func _process(delta: float) -> void:
 				
 		FlyMovement.LEAVING : 
 			play("flying")
-			if not bzz.playing:
-				bzz.play()
+			
 			position = position.move_toward(current_exit_point, fly_speed * delta)
 			exit_time_remaining -=delta
 			
@@ -112,11 +112,14 @@ func attempt(action : WinAction) -> void :
 				print ("Win")
 				win.emit()
 				fly_movement = FlyMovement.LEAVING
-				exit_time_remaining = 2
+				exit_time_remaining = 100
 				
 				if action == WinAction.COMBO_RELEASE :
+					if not boing.playing:
+						boing.play()
 					current_exit_point = entry_points[2]
 					fly_speed = fly_speed * 3.0 
+					
 				
 			await get_tree().create_timer(1).timeout
 			presses_needed +=1

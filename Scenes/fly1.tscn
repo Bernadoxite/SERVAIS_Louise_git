@@ -37,6 +37,7 @@ scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_de01p")
 animation = &"landed"
 script = ExtResource("4_bkume")
+exit_time = 2.0
 combo_hold_needed = 0.1
 
 [node name="Bzz" type="AudioStreamPlayer2D" parent="." unique_id=302500736]
