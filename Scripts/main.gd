@@ -27,11 +27,11 @@ var level := 1
 @export var tuto := false
 @export var tuto_action := 0
 
-const SWATTER = preload("res://scenes/swatter.tscn")
+const SWATTER = preload("res://Scenes/swatter.tscn")
 
-const FLY1 = preload("res://scenes/fly1.tscn")
-const FLY2 = preload("res://scenes/fly2.tscn")
-const FLY3 = preload("res://scenes/fly3.tscn")
+const FLY1 = preload("res://Scenes/fly1.tscn")
+const FLY2 = preload("res://Scenes/fly2.tscn")
+const FLY3 = preload("res://Scenes/fly3.tscn")
 
 @export var spawn_interval := 2.0 
 @export var min_spawn_interval := 0.8
