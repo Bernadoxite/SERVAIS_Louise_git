@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dqy2a3h6xs5c2" path="res://Assets/Sprites/Fly/doom fly 2.png" id="2_nl525"]
 [ext_resource type="Texture2D" uid="uid://b3gu4mb0dj2wy" path="res://Assets/Sprites/Fly/doom fly 3.png" id="3_rb7ie"]
 [ext_resource type="Script" uid="uid://be3x7s0gregl2" path="res://Scripts/fly.gd" id="4_shd53"]
+[ext_resource type="AudioStream" uid="uid://c6ohnucphmont" path="res://Assets/fly.wav" id="5_nl525"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_de01p"]
 animations = [{
@@ -41,3 +42,5 @@ presses_needed = 3
 combo_hold_needed = 0.1
 
 [node name="Bzz" type="AudioStreamPlayer2D" parent="." unique_id=80505713]
+stream = ExtResource("5_nl525")
+volume_db = 24.0
