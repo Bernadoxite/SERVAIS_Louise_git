@@ -25,6 +25,7 @@ var level := 1
 
 @export var tuto := false
 @export var tuto_action := 0
+var intro_anim := false
 
 const SWATTER = preload("res://Scenes/swatter.tscn")
 
@@ -39,12 +40,23 @@ var spawn_time_remaining := 2.0
 func _ready() -> void:
 	
 	player.animation_finished.connect(_on_anim_finished)
-	await get_tree().create_timer(0.3).timeout
-	play_action("left")
-	await get_tree().create_timer(0.5).timeout
-	play_action("right")
-	await get_tree().create_timer(0.2).timeout
 	play_action("neutral")
+	
+	if tuto == false : 
+		return
+		
+	intro_anim = true
+	spawn_time_remaining = 999.0  
+	await get_tree().create_timer(1).timeout
+	play_action("left")
+	frt.play()
+	await get_tree().create_timer(1).timeout
+	play_action("right")
+	frt.play()
+	await get_tree().create_timer(1).timeout
+	play_action("neutral")
+	intro_anim = false
+	spawn_time_remaining = 5.0
 	
 	
 
@@ -152,7 +164,7 @@ func _process(delta: float) -> void:
 	
 func _on_anim_finished() -> void:
 	
-	if game_over == true :
+	if game_over == true or intro_anim == true :
 		return 
 		
 	if Input.is_action_pressed("frown_left") and Input.is_action_pressed("frown_right"):
