@@ -21,7 +21,7 @@ enum WinAction {LEFT, RIGHT, COMBO_RELEASE}
 
 
 var  response_time_remaining :=2.0
-var exit_time_remaining :=2
+var exit_time_remaining :=2.0
 
 enum FlyMovement {COMING, LANDED, LEAVING, STAYING}
 var fly_movement := FlyMovement.COMING
@@ -112,7 +112,7 @@ func attempt(action : WinAction) -> void :
 				print ("Win")
 				win.emit()
 				fly_movement = FlyMovement.LEAVING
-				exit_time_remaining = 200
+				exit_time_remaining = exit_time
 				
 				if action == WinAction.COMBO_RELEASE :
 					if not boing.playing:

@@ -177,7 +177,7 @@ func win() -> void:
 		if tuto_action ==3 : 
 			print ("tuto completed")
 			await get_tree().create_timer(1).timeout
-			get_tree().change_scene_to_file("res://scenes/main.tscn")
+			get_tree().change_scene_to_file("res://Scenes/main.tscn")
 		else : 
 			spawn_time_remaining = 1.0 
 		return
