@@ -399,6 +399,10 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="SystemFont" id="SystemFont_gm0m3"]
+font_names = PackedStringArray("Arial")
+font_weight = 600
+
 [node name="Main" type="Node2D" unique_id=252647751]
 script = ExtResource("1_ya5w6")
 tuto = true
@@ -420,3 +424,97 @@ animation = &"fresh_neutral"
 [node name="Frt" type="AudioStreamPlayer2D" parent="." unique_id=1880073215]
 stream = ExtResource("44_jy4qu")
 volume_db = -12.0
+
+[node name="PauseScreen" type="CanvasLayer" parent="." unique_id=842917376]
+process_mode = 2
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="PauseScreen" unique_id=998510551]
+offset_top = 2.0
+offset_right = 1152.0
+offset_bottom = 646.0
+mouse_filter = 2
+color = Color(0.043137256, 0.043137256, 0.043137256, 0.67058825)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseScreen" unique_id=764627811]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -272.5
+offset_top = -165.0
+offset_right = 272.5
+offset_bottom = 165.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="RESTART" type="Button" parent="PauseScreen/VBoxContainer" unique_id=368951144]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.9254902, 0.9764706, 0, 1)
+theme_override_colors/font_focus_color = Color(0.9254902, 0.9764706, 0, 1)
+theme_override_font_sizes/font_size = 22
+action_mode = 0
+text = "RESTART"
+
+[node name="QUIT" type="Button" parent="PauseScreen/VBoxContainer" unique_id=2075538156]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.9254902, 0.9764706, 0, 1)
+theme_override_colors/font_focus_color = Color(0.9254902, 0.9764706, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "QUIT"
+
+[node name="Tuto" type="CanvasLayer" parent="." unique_id=1667643853]
+visible = false
+
+[node name="LEFT" type="Label" parent="Tuto" unique_id=875475923]
+visible = false
+offset_left = 242.0
+offset_top = 203.0
+offset_right = 364.0
+offset_bottom = 270.0
+size_flags_horizontal = 3
+size_flags_vertical = 6
+offset_transform_position = Vector2(-200, -100)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("SystemFont_gm0m3")
+theme_override_font_sizes/font_size = 28
+text = "LEFT / LT
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BOTH" type="Label" parent="Tuto" unique_id=1144540189]
+visible = false
+offset_left = 530.0
+offset_top = 37.0
+offset_right = 624.0
+offset_bottom = 104.0
+offset_transform_position = Vector2(20, -250)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("SystemFont_gm0m3")
+theme_override_font_sizes/font_size = 28
+text = "BOTH !
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RIGHT" type="Label" parent="Tuto" unique_id=990584196]
+visible = false
+offset_left = 798.0
+offset_top = 203.0
+offset_right = 946.0
+offset_bottom = 270.0
+offset_transform_position = Vector2(200, -100)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("SystemFont_gm0m3")
+theme_override_font_sizes/font_size = 28
+text = "RIGHT / RT
+"
+
+[connection signal="pressed" from="PauseScreen/VBoxContainer/RESTART" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="PauseScreen/VBoxContainer/QUIT" to="." method="_on_quit_pressed"]

@@ -10,6 +10,15 @@ extends Node2D
 @onready var score : Label = $GameOverScreen/VBoxContainer/Score
 @onready var retry : Button = $GameOverScreen/VBoxContainer/RETRY
 
+
+@onready var pause_screen : CanvasLayer = $PauseScreen
+@onready var restart : Button = $PauseScreen/VBoxContainer/RESTART
+
+@onready var tuto_screen: CanvasLayer = $Tuto
+@onready var left : Label = $Tuto/LEFT
+@onready var right : Label = $Tuto/RIGHT
+@onready var both : Label = $Tuto/BOTH
+
 var combo = false
 var combo_hold_timer := 0.0
 
@@ -65,8 +74,18 @@ func _process(delta: float) -> void:
 	if game_over == true : 
 		return
 			
-	spawn_time_remaining -= delta
 	
+	if Input.is_action_just_released("pause"):
+		pause_screen.visible = true
+		restart.grab_focus()
+		get_tree().paused = true
+		if Input.is_action_just_pressed("pause"):
+			pause_screen.visible = false
+			get_tree().paused = false
+		return
+		
+	
+	spawn_time_remaining -= delta
 	
 	if spawn_time_remaining <= 0:
 		spawn_time_remaining = spawn_interval
@@ -82,10 +101,12 @@ func _process(delta: float) -> void:
 
 		if tuto == true : 
 			
+			tuto_screen.visible = true
 			fly.tuto = true
 			fly.tuto_action = tuto_action
 			fly.response_time = 999.0
 			spawn_time_remaining = 999.0
+			
 		
 		
 		add_child(fly)
@@ -185,6 +206,7 @@ func play_action(action : String) -> void :
 func win() -> void:
 	
 	if tuto == true : 
+		tuto_screen.visible = false
 		tuto_action += 1
 		if tuto_action ==3 : 
 			print ("tuto completed")
@@ -245,6 +267,7 @@ func fail() -> void:
 		else:
 			score.text = "%d FLIES" %rounds_won
 		game_over_screen.visible = true
+		get_tree().paused = true
 	
 		retry.grab_focus()
 		if not swat.playing:
@@ -258,7 +281,9 @@ func fail() -> void:
 
 
 func _on_retry_pressed() -> void:
+	get_tree().paused = false
 	get_tree().reload_current_scene()
+	
 
 
 func _on_quit_pressed() -> void:
