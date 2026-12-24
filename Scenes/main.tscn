@@ -403,9 +403,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="SystemFont" id="SystemFont_aa8k8"]
-font_names = PackedStringArray("Arial")
-
 [node name="Main" type="Node2D" unique_id=252647751]
 script = ExtResource("1_kwxat")
 spawn_interval = 5.0
@@ -469,7 +466,6 @@ texture = ExtResource("46_nwwfm")
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, -50)
-theme_override_fonts/font = SubResource("SystemFont_aa8k8")
 theme_override_font_sizes/font_size = 80
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -494,6 +490,7 @@ text = "QUIT"
 
 [node name="PauseScreen" type="CanvasLayer" parent="." unique_id=134706351]
 process_mode = 3
+visible = false
 script = ExtResource("47_s8vy0")
 
 [node name="ColorRect" type="ColorRect" parent="PauseScreen" unique_id=2100030768]

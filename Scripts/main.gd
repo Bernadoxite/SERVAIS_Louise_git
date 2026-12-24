@@ -212,38 +212,43 @@ func _show_tuto_hint(action : int) -> void :
 	if action >= 0 :
 		tuto_screen.visible = true
 		
-	if action == 0 : 
-		await get_tree().create_timer(2.5).timeout  
-		if landed : 
-			left.visible = true
+	if action == 0: 
+		await get_tree().create_timer(2).timeout  
+		for child in get_children():
+			if child is Fly and child.fly_movement == Fly.FlyMovement.LANDED:
+				left.visible = true
 	if action == 1 :
 		await get_tree().create_timer(0.5).timeout 
-		if landed :  
-			right.visible = true 
+		for child in get_children():
+			if child is Fly and child.fly_movement == Fly.FlyMovement.LANDED:
+				right.visible = true 
+		
 	if action == 2 : 
 		await get_tree().create_timer(1).timeout  
-		if landed :
-			both.visible = true
+		for child in get_children():
+			if child is Fly and child.fly_movement == Fly.FlyMovement.LANDED:
+				both.visible = true
 		
 	
 func _hide_tuto_hint(action : int) -> void :
 	
 	if action == 1 :
-		left.visible = false
+		left.visible=false
 	if action == 2 : 
-		right.visible = false
+		right.visible=false
 		
 	
 func win() -> void:
 	
 	if tuto == true : 
-		_show_tuto_hint(-1) 
-		_hide_tuto_hint(-1)
+		 
 		tuto_action += 1
 		if tuto_action ==3 : 
+			tuto = false
 			both.visible = false
 			print ("tuto completed")
 			await get_tree().create_timer(1).timeout
+			tuto_screen.visible = false
 			go_screen.visible = true
 			swat.play()
 			await get_tree().create_timer(1.2).timeout
@@ -319,6 +324,7 @@ func fail() -> void:
 
 func _on_retry_main_pressed() -> void:
 	pause_screen.visible = false
+	game_over_screen.visible = false
 	go_screen.visible = true
 	swat.play()
 	await get_tree().create_timer(1.2).timeout

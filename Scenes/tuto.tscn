@@ -402,10 +402,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="SystemFont" id="SystemFont_gm0m3"]
-font_names = PackedStringArray("Arial")
-font_weight = 600
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dcw3i"]
 content_margin_left = 4.0
 content_margin_top = 30.0
@@ -498,7 +494,6 @@ size_flags_vertical = 1
 size_flags_stretch_ratio = 0.0
 offset_transform_position = Vector2(-200, -100)
 theme_override_colors/font_color = Color(0.9254902, 0.9764706, 0, 1)
-theme_override_fonts/font = SubResource("SystemFont_gm0m3")
 theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("StyleBoxFlat_dcw3i")
 text = "LEFT / LT
@@ -515,7 +510,6 @@ offset_right = 630.0
 offset_bottom = 134.0
 offset_transform_position = Vector2(20, -250)
 theme_override_colors/font_color = Color(0.9254902, 0.9764706, 0, 1)
-theme_override_fonts/font = SubResource("SystemFont_gm0m3")
 theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("StyleBoxFlat_dcw3i")
 text = "BOTH !
@@ -532,7 +526,6 @@ offset_right = 942.0
 offset_bottom = 300.0
 offset_transform_position = Vector2(200, -100)
 theme_override_colors/font_color = Color(0.9254902, 0.9764706, 0, 1)
-theme_override_fonts/font = SubResource("SystemFont_gm0m3")
 theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("StyleBoxFlat_dcw3i")
 text = "RIGHT / RT
@@ -577,7 +570,6 @@ stream = ExtResource("46_lfydt")
 
 [node name="PauseScreen2" type="CanvasLayer" parent="." unique_id=304954930]
 process_mode = 3
-visible = false
 script = ExtResource("47_dcw3i")
 
 [node name="ColorRect" type="ColorRect" parent="PauseScreen2" unique_id=799280549]

@@ -96,7 +96,7 @@ func _process(delta: float) -> void:
 			
 			position = position.move_toward(current_exit_point, fly_speed * delta)
 			exit_time_remaining -=delta
-			leaving.emit()
+			
 			
 			if exit_time_remaining <= 0:
 				queue_free()
@@ -117,6 +117,7 @@ func attempt(action : WinAction) -> void :
 				win.emit()
 				fly_movement = FlyMovement.LEAVING
 				exit_time_remaining = exit_time
+				leaving.emit()
 				
 				if action == WinAction.COMBO_RELEASE :
 					if not boing.playing:
