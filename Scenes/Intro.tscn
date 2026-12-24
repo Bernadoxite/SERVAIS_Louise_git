@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cklnqcods4kls"]
 
-[ext_resource type="Script" uid="uid://qxy7pmqfd2x" path="res://Scripts/intro.gd" id="1_3edat"]
-[ext_resource type="VideoStream" uid="uid://pfotsrf2u4ft" path="res://Assets/Sequence 01_1.ogv" id="2_rrrc0"]
+[ext_resource type="Script" uid="uid://qxy7pmqfd2x" path="res://Scripts/intro.gd" id="1_duh1u"]
+[ext_resource type="VideoStream" uid="uid://pfotsrf2u4ft" path="res://Assets/Sequence 01_1.ogv" id="2_alxvg"]
 
 [node name="Node2D" type="Node2D" unique_id=2000488989]
-script = ExtResource("1_3edat")
+script = ExtResource("1_duh1u")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1281417065]
 
@@ -14,7 +14,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-stream = ExtResource("2_rrrc0")
+stream = ExtResource("2_alxvg")
 autoplay = true
 expand = true
 

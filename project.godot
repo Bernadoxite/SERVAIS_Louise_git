@@ -13,7 +13,7 @@ config_version=5
 config/name="Goom-Fly"
 run/main_scene="uid://cklnqcods4kls"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="uid://drgriptifpe0n"
+config/icon="uid://cyd1mo8h2ec20"
 
 [display]
 
