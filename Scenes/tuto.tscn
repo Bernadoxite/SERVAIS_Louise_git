@@ -44,7 +44,7 @@
 [ext_resource type="Texture2D" uid="uid://urwk0v773bwx" path="res://Assets/Sprites/Player/verydying_neutral.png" id="42_2ap3h"]
 [ext_resource type="Texture2D" uid="uid://cvm6c4cx8pr1i" path="res://Assets/Sprites/Player/verydying_right.png" id="43_sc8mf"]
 [ext_resource type="AudioStream" uid="uid://besl4v5d362ie" path="res://Assets/sourci.wav" id="44_jy4qu"]
-[ext_resource type="Texture2D" uid="uid://cmcd3squu4eqa" path="res://Assets/Sprites/doom-over_0000_Layer-9.png" id="45_1b4xr"]
+[ext_resource type="Texture2D" uid="uid://cyd1mo8h2ec20" path="res://Assets/Sprites/GO.png" id="45_dcw3i"]
 [ext_resource type="AudioStream" uid="uid://dtj6nlfd0xhe1" path="res://Assets/tapette.wav" id="46_lfydt"]
 [ext_resource type="Script" uid="uid://b8j1eqnn7t7pr" path="res://Scenes/pause_screen.gd" id="47_dcw3i"]
 
@@ -406,6 +406,18 @@ animations = [{
 font_names = PackedStringArray("Arial")
 font_weight = 600
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dcw3i"]
+content_margin_left = 4.0
+content_margin_top = 30.0
+content_margin_right = 10.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+expand_margin_right = 5.0
+
 [node name="Main" type="Node2D" unique_id=252647751]
 script = ExtResource("1_ya5w6")
 tuto = true
@@ -472,52 +484,61 @@ theme_override_font_sizes/font_size = 22
 text = "QUIT"
 
 [node name="Tuto" type="CanvasLayer" parent="." unique_id=1667643853]
+process_mode = 1
 visible = false
 
 [node name="LEFT" type="Label" parent="Tuto" unique_id=875475923]
+process_mode = 1
 visible = false
-offset_left = 242.0
-offset_top = 203.0
-offset_right = 364.0
-offset_bottom = 270.0
-size_flags_horizontal = 3
-size_flags_vertical = 6
+offset_left = 225.0
+offset_top = 200.0
+offset_right = 351.0
+offset_bottom = 271.0
+size_flags_vertical = 1
+size_flags_stretch_ratio = 0.0
 offset_transform_position = Vector2(-200, -100)
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.9254902, 0.9764706, 0, 1)
 theme_override_fonts/font = SubResource("SystemFont_gm0m3")
 theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_dcw3i")
 text = "LEFT / LT
 "
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="BOTH" type="Label" parent="Tuto" unique_id=1144540189]
+process_mode = 1
 visible = false
-offset_left = 530.0
+offset_left = 520.0
 offset_top = 37.0
-offset_right = 624.0
-offset_bottom = 104.0
+offset_right = 630.0
+offset_bottom = 134.0
 offset_transform_position = Vector2(20, -250)
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.9254902, 0.9764706, 0, 1)
 theme_override_fonts/font = SubResource("SystemFont_gm0m3")
 theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_dcw3i")
 text = "BOTH !
 "
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="RIGHT" type="Label" parent="Tuto" unique_id=990584196]
+process_mode = 1
 visible = false
-offset_left = 798.0
+offset_left = 780.0
 offset_top = 203.0
-offset_right = 946.0
-offset_bottom = 270.0
+offset_right = 942.0
+offset_bottom = 300.0
 offset_transform_position = Vector2(200, -100)
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.9254902, 0.9764706, 0, 1)
 theme_override_fonts/font = SubResource("SystemFont_gm0m3")
 theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_dcw3i")
 text = "RIGHT / RT
 "
+horizontal_alignment = 1
+vertical_alignment = 3
 
 [node name="GoScreen" type="CanvasLayer" parent="." unique_id=222988238]
 process_mode = 2
@@ -548,14 +569,15 @@ alignment = 1
 [node name="GO" type="TextureRect" parent="GoScreen/VBoxContainer" unique_id=176448248]
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(0, -75)
-texture = ExtResource("45_1b4xr")
+offset_transform_scale = Vector2(2, 2)
+texture = ExtResource("45_dcw3i")
 
 [node name="Swat" type="AudioStreamPlayer2D" parent="." unique_id=109454693]
 stream = ExtResource("46_lfydt")
 
 [node name="PauseScreen2" type="CanvasLayer" parent="." unique_id=304954930]
 process_mode = 3
+visible = false
 script = ExtResource("47_dcw3i")
 
 [node name="ColorRect" type="ColorRect" parent="PauseScreen2" unique_id=799280549]

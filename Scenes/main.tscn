@@ -47,6 +47,7 @@
 [ext_resource type="AudioStream" uid="uid://dtj6nlfd0xhe1" path="res://Assets/tapette.wav" id="44_kqrg6"]
 [ext_resource type="Texture2D" uid="uid://cmcd3squu4eqa" path="res://Assets/Sprites/doom-over_0000_Layer-9.png" id="46_nwwfm"]
 [ext_resource type="Script" uid="uid://b8j1eqnn7t7pr" path="res://Scenes/pause_screen.gd" id="47_s8vy0"]
+[ext_resource type="Texture2D" uid="uid://cyd1mo8h2ec20" path="res://Assets/Sprites/GO.png" id="48_jut3y"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_de01p"]
 animations = [{
@@ -423,6 +424,7 @@ sprite_frames = SubResource("SpriteFrames_de01p")
 animation = &"fresh_neutral"
 
 [node name="Swat" type="AudioStreamPlayer2D" parent="." unique_id=268299207]
+process_mode = 3
 stream = ExtResource("44_kqrg6")
 
 [node name="Frt" type="AudioStreamPlayer2D" parent="." unique_id=677190622]
@@ -533,7 +535,41 @@ theme_override_colors/font_focus_color = Color(0.9254902, 0.9764706, 0, 1)
 theme_override_font_sizes/font_size = 22
 text = "QUIT"
 
+[node name="GoScreen" type="CanvasLayer" parent="." unique_id=2028274068]
+process_mode = 2
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="GoScreen" unique_id=798023229]
+offset_top = 2.0
+offset_right = 1152.0
+offset_bottom = 646.0
+mouse_filter = 2
+color = Color(0.043137256, 0.043137256, 0.043137256, 0.67058825)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GoScreen" unique_id=361151454]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -272.5
+offset_top = -165.0
+offset_right = 272.5
+offset_bottom = 165.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="GO" type="TextureRect" parent="GoScreen/VBoxContainer" unique_id=1739626905]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+texture = ExtResource("48_jut3y")
+
 [connection signal="pressed" from="GameOverScreen/VBoxContainer/RETRY" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="GameOverScreen/VBoxContainer/RETRY" to="." method="_on_retry_main_pressed"]
 [connection signal="pressed" from="GameOverScreen/VBoxContainer/QUIT" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="PauseScreen/VBoxContainer/RESTART" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="PauseScreen/VBoxContainer/RESTART" to="." method="_on_retry_main_pressed"]
 [connection signal="pressed" from="PauseScreen/VBoxContainer/QUIT" to="." method="_on_quit_pressed"]

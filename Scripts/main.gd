@@ -11,7 +11,7 @@ extends Node2D
 @onready var retry : Button = $GameOverScreen/VBoxContainer/RETRY
 
 
-#@onready var pause_screen : CanvasLayer = $PauseScreen
+@onready var pause_screen : CanvasLayer = $PauseScreen
 #@onready var restart : Button = $PauseScreen/VBoxContainer/RESTART
 @onready var go_screen : CanvasLayer = $GoScreen
 
@@ -75,16 +75,6 @@ func _process(delta: float) -> void:
 	
 	if game_over == true : 
 		return
-			
-	
-	#if Input.is_action_just_released("pause"):
-		#pause_screen.visible = true
-		#restart.grab_focus()
-		#get_tree().paused = true
-		#if Input.is_action_just_pressed("pause"):
-			#pause_screen.visible = false
-			#get_tree().paused = false
-		#return
 		
 	
 	spawn_time_remaining -= delta
@@ -214,6 +204,7 @@ func landed() -> void :
 func leaving() -> void :
 	if tuto == false :
 		return 
+	spawn_time_remaining = 2.0
 	_hide_tuto_hint(tuto_action)
 	
 	
@@ -222,18 +213,20 @@ func _show_tuto_hint(action : int) -> void :
 		tuto_screen.visible = true
 		
 	if action == 0 : 
-		await get_tree().create_timer(4).timeout  
-		left.visible = true
+		await get_tree().create_timer(2.5).timeout  
+		if landed : 
+			left.visible = true
 	if action == 1 :
-		await get_tree().create_timer(0.5).timeout  
-		right.visible = true 
+		await get_tree().create_timer(0.5).timeout 
+		if landed :  
+			right.visible = true 
 	if action == 2 : 
 		await get_tree().create_timer(1).timeout  
-		both.visible = true
+		if landed :
+			both.visible = true
 		
 	
 func _hide_tuto_hint(action : int) -> void :
-	
 	
 	if action == 1 :
 		left.visible = false
@@ -324,9 +317,14 @@ func fail() -> void:
 
 
 
-func _on_retry_pressed() -> void:
+func _on_retry_main_pressed() -> void:
+	pause_screen.visible = false
+	go_screen.visible = true
+	swat.play()
+	await get_tree().create_timer(1.2).timeout
 	get_tree().paused = false
-	get_tree().reload_current_scene()
+	get_tree().change_scene_to_file("res://Scenes/main.tscn")
+	
 	
 
 
@@ -335,4 +333,5 @@ func _on_quit_pressed() -> void:
 
 
 func _on_restart_pressed() -> void:
-	pass # Replace with function body.
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://Scenes/intro.tscn")
