@@ -44,6 +44,9 @@
 [ext_resource type="Texture2D" uid="uid://urwk0v773bwx" path="res://Assets/Sprites/Player/verydying_neutral.png" id="42_2ap3h"]
 [ext_resource type="Texture2D" uid="uid://cvm6c4cx8pr1i" path="res://Assets/Sprites/Player/verydying_right.png" id="43_sc8mf"]
 [ext_resource type="AudioStream" uid="uid://besl4v5d362ie" path="res://Assets/sourci.wav" id="44_jy4qu"]
+[ext_resource type="Texture2D" uid="uid://cmcd3squu4eqa" path="res://Assets/Sprites/doom-over_0000_Layer-9.png" id="45_1b4xr"]
+[ext_resource type="AudioStream" uid="uid://dtj6nlfd0xhe1" path="res://Assets/tapette.wav" id="46_lfydt"]
+[ext_resource type="Script" uid="uid://b8j1eqnn7t7pr" path="res://Scenes/pause_screen.gd" id="47_dcw3i"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_de01p"]
 animations = [{
@@ -516,5 +519,85 @@ theme_override_font_sizes/font_size = 28
 text = "RIGHT / RT
 "
 
+[node name="GoScreen" type="CanvasLayer" parent="." unique_id=222988238]
+process_mode = 2
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="GoScreen" unique_id=797725847]
+offset_top = 2.0
+offset_right = 1152.0
+offset_bottom = 646.0
+mouse_filter = 2
+color = Color(0.043137256, 0.043137256, 0.043137256, 0.67058825)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GoScreen" unique_id=1299999358]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -272.5
+offset_top = -165.0
+offset_right = 272.5
+offset_bottom = 165.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="GO" type="TextureRect" parent="GoScreen/VBoxContainer" unique_id=176448248]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -75)
+texture = ExtResource("45_1b4xr")
+
+[node name="Swat" type="AudioStreamPlayer2D" parent="." unique_id=109454693]
+stream = ExtResource("46_lfydt")
+
+[node name="PauseScreen2" type="CanvasLayer" parent="." unique_id=304954930]
+process_mode = 3
+script = ExtResource("47_dcw3i")
+
+[node name="ColorRect" type="ColorRect" parent="PauseScreen2" unique_id=799280549]
+offset_top = 2.0
+offset_right = 1152.0
+offset_bottom = 646.0
+mouse_filter = 2
+color = Color(0.043137256, 0.043137256, 0.043137256, 0.67058825)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseScreen2" unique_id=643646928]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -272.5
+offset_top = -165.0
+offset_right = 272.5
+offset_bottom = 165.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="RESTART" type="Button" parent="PauseScreen2/VBoxContainer" unique_id=104909787]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.9254902, 0.9764706, 0, 1)
+theme_override_colors/font_focus_color = Color(0.9254902, 0.9764706, 0, 1)
+theme_override_font_sizes/font_size = 22
+action_mode = 0
+text = "RESTART"
+
+[node name="QUIT" type="Button" parent="PauseScreen2/VBoxContainer" unique_id=969442294]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.9254902, 0.9764706, 0, 1)
+theme_override_colors/font_focus_color = Color(0.9254902, 0.9764706, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "QUIT"
+
 [connection signal="pressed" from="PauseScreen/VBoxContainer/RESTART" to="." method="_on_retry_pressed"]
 [connection signal="pressed" from="PauseScreen/VBoxContainer/QUIT" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="PauseScreen2/VBoxContainer/RESTART" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="PauseScreen2/VBoxContainer/QUIT" to="." method="_on_quit_pressed"]

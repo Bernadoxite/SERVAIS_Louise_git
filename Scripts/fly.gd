@@ -4,6 +4,8 @@ class_name Fly
 
 signal win
 signal fail
+signal landed
+signal leaving
 
 enum WinAction {LEFT, RIGHT, COMBO_RELEASE}
 
@@ -61,6 +63,7 @@ func _process(delta: float) -> void:
 			position = position.move_toward(current_landing_point, fly_speed * delta)
 			if position == current_landing_point : 
 				fly_movement = FlyMovement.LANDED
+				landed.emit()
 	
 		FlyMovement.LANDED: 
 			play("landed")
@@ -93,6 +96,7 @@ func _process(delta: float) -> void:
 			
 			position = position.move_toward(current_exit_point, fly_speed * delta)
 			exit_time_remaining -=delta
+			leaving.emit()
 			
 			if exit_time_remaining <= 0:
 				queue_free()

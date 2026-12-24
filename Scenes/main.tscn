@@ -46,6 +46,7 @@
 [ext_resource type="AudioStream" uid="uid://besl4v5d362ie" path="res://Assets/sourci.wav" id="44_aa8k8"]
 [ext_resource type="AudioStream" uid="uid://dtj6nlfd0xhe1" path="res://Assets/tapette.wav" id="44_kqrg6"]
 [ext_resource type="Texture2D" uid="uid://cmcd3squu4eqa" path="res://Assets/Sprites/doom-over_0000_Layer-9.png" id="46_nwwfm"]
+[ext_resource type="Script" uid="uid://b8j1eqnn7t7pr" path="res://Scenes/pause_screen.gd" id="47_s8vy0"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_de01p"]
 animations = [{
@@ -490,8 +491,8 @@ theme_override_font_sizes/font_size = 22
 text = "QUIT"
 
 [node name="PauseScreen" type="CanvasLayer" parent="." unique_id=134706351]
-process_mode = 2
-visible = false
+process_mode = 3
+script = ExtResource("47_s8vy0")
 
 [node name="ColorRect" type="ColorRect" parent="PauseScreen" unique_id=2100030768]
 offset_top = 2.0

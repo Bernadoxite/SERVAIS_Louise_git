@@ -11,8 +11,10 @@ extends Node2D
 @onready var retry : Button = $GameOverScreen/VBoxContainer/RETRY
 
 
-@onready var pause_screen : CanvasLayer = $PauseScreen
-@onready var restart : Button = $PauseScreen/VBoxContainer/RESTART
+#@onready var pause_screen : CanvasLayer = $PauseScreen
+#@onready var restart : Button = $PauseScreen/VBoxContainer/RESTART
+@onready var go_screen : CanvasLayer = $GoScreen
+
 
 @onready var tuto_screen: CanvasLayer = $Tuto
 @onready var left : Label = $Tuto/LEFT
@@ -65,7 +67,7 @@ func _ready() -> void:
 	await get_tree().create_timer(1).timeout
 	play_action("neutral")
 	intro_anim = false
-	spawn_time_remaining = 5.0
+	spawn_time_remaining = 4.0
 	
 	
 
@@ -75,14 +77,14 @@ func _process(delta: float) -> void:
 		return
 			
 	
-	if Input.is_action_just_released("pause"):
-		pause_screen.visible = true
-		restart.grab_focus()
-		get_tree().paused = true
-		if Input.is_action_just_pressed("pause"):
-			pause_screen.visible = false
-			get_tree().paused = false
-		return
+	#if Input.is_action_just_released("pause"):
+		#pause_screen.visible = true
+		#restart.grab_focus()
+		#get_tree().paused = true
+		#if Input.is_action_just_pressed("pause"):
+			#pause_screen.visible = false
+			#get_tree().paused = false
+		#return
 		
 	
 	spawn_time_remaining -= delta
@@ -101,7 +103,6 @@ func _process(delta: float) -> void:
 
 		if tuto == true : 
 			
-			tuto_screen.visible = true
 			fly.tuto = true
 			fly.tuto_action = tuto_action
 			fly.response_time = 999.0
@@ -112,6 +113,8 @@ func _process(delta: float) -> void:
 		add_child(fly)
 		fly.win.connect(win)
 		fly.fail.connect(fail)
+		fly.landed.connect(landed)
+		fly.leaving.connect(leaving)
 		
 		
 		if state_index >= 2:
@@ -203,15 +206,56 @@ func play_action(action : String) -> void :
 	player.stop()
 	player.play(states[state_index] + "_" + action)
 
+func landed() -> void :
+	if tuto == false :
+		return 
+	_show_tuto_hint(tuto_action)
+	
+func leaving() -> void :
+	if tuto == false :
+		return 
+	_hide_tuto_hint(tuto_action)
+	
+	
+func _show_tuto_hint(action : int) -> void :
+	if action >= 0 :
+		tuto_screen.visible = true
+		
+	if action == 0 : 
+		await get_tree().create_timer(4).timeout  
+		left.visible = true
+	if action == 1 :
+		await get_tree().create_timer(0.5).timeout  
+		right.visible = true 
+	if action == 2 : 
+		await get_tree().create_timer(1).timeout  
+		both.visible = true
+		
+	
+func _hide_tuto_hint(action : int) -> void :
+	
+	
+	if action == 1 :
+		left.visible = false
+	if action == 2 : 
+		right.visible = false
+		
+	
 func win() -> void:
 	
 	if tuto == true : 
-		tuto_screen.visible = false
+		_show_tuto_hint(-1) 
+		_hide_tuto_hint(-1)
 		tuto_action += 1
 		if tuto_action ==3 : 
+			both.visible = false
 			print ("tuto completed")
 			await get_tree().create_timer(1).timeout
+			go_screen.visible = true
+			swat.play()
+			await get_tree().create_timer(1.2).timeout
 			get_tree().change_scene_to_file("res://Scenes/main.tscn")
+			
 		else : 
 			spawn_time_remaining = 1.0 
 		return
@@ -288,3 +332,7 @@ func _on_retry_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_restart_pressed() -> void:
+	pass # Replace with function body.
