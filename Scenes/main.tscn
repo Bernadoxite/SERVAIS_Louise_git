@@ -431,7 +431,7 @@ volume_db = -12.0
 [node name="GameOver" type="AudioStreamPlayer2D" parent="." unique_id=2044745929]
 
 [node name="GameOverScreen" type="CanvasLayer" parent="." unique_id=1859515200]
-process_mode = 2
+process_mode = 3
 visible = false
 
 [node name="ColorRect" type="ColorRect" parent="GameOverScreen" unique_id=1559563153]
