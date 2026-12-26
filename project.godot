@@ -13,7 +13,8 @@ config_version=5
 config/name="Goom-Fly"
 run/main_scene="uid://cklnqcods4kls"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="uid://cyd1mo8h2ec20"
+config/icon="res://Assets/Sprites/Fly/ico-mouche.ico"
+config/windows_native_icon="res://Assets/Sprites/Fly/ico-mouche.ico"
 
 [display]
 

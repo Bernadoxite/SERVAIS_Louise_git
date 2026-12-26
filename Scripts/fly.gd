@@ -8,7 +8,7 @@ signal landed
 signal leaving
 
 enum WinAction {LEFT, RIGHT, COMBO_RELEASE}
-enum FlyMovement {COMING, LANDED, LEAVING, STAYING}
+enum FlyMovement {COMING, LANDED, LEAVING}
 
 @onready var bzz : AudioStreamPlayer2D = $Bzz
 @onready var boing : AudioStreamPlayer2D = $Boing
@@ -82,13 +82,13 @@ func _process(delta: float) -> void:
 			response_time_remaining -= delta
 			if response_time_remaining <= 0.0:
 					fail.emit()
-					fly_movement = FlyMovement.STAYING
+					#fly_movement = FlyMovement.STAYING
 							
-		FlyMovement.STAYING : 
-			play("landed")
-			exit_time_remaining -=delta
-			if exit_time_remaining <= 0.0:
-				queue_free()
+		#FlyMovement.STAYING : 
+			#play("landed")
+			#exit_time_remaining -=delta
+			#if exit_time_remaining <= 0.0:
+				#queue_free()
 				
 		FlyMovement.LEAVING : 
 			play("flying")
