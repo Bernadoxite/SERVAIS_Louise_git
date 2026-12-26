@@ -436,49 +436,6 @@ animation = &"fresh_neutral"
 stream = ExtResource("44_jy4qu")
 volume_db = -12.0
 
-[node name="PauseScreen" type="CanvasLayer" parent="." unique_id=842917376]
-process_mode = 2
-visible = false
-
-[node name="ColorRect" type="ColorRect" parent="PauseScreen" unique_id=998510551]
-offset_top = 2.0
-offset_right = 1152.0
-offset_bottom = 646.0
-mouse_filter = 2
-color = Color(0.043137256, 0.043137256, 0.043137256, 0.67058825)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="PauseScreen" unique_id=764627811]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -272.5
-offset_top = -165.0
-offset_right = 272.5
-offset_bottom = 165.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 20
-alignment = 1
-
-[node name="RESTART" type="Button" parent="PauseScreen/VBoxContainer" unique_id=368951144]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.9254902, 0.9764706, 0, 1)
-theme_override_colors/font_focus_color = Color(0.9254902, 0.9764706, 0, 1)
-theme_override_font_sizes/font_size = 22
-action_mode = 0
-text = "RESTART"
-
-[node name="QUIT" type="Button" parent="PauseScreen/VBoxContainer" unique_id=2075538156]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.9254902, 0.9764706, 0, 1)
-theme_override_colors/font_focus_color = Color(0.9254902, 0.9764706, 0, 1)
-theme_override_font_sizes/font_size = 22
-text = "QUIT"
-
 [node name="Tuto" type="CanvasLayer" parent="." unique_id=1667643853]
 process_mode = 1
 visible = false
@@ -611,7 +568,5 @@ theme_override_colors/font_focus_color = Color(0.9254902, 0.9764706, 0, 1)
 theme_override_font_sizes/font_size = 22
 text = "QUIT"
 
-[connection signal="pressed" from="PauseScreen/VBoxContainer/RESTART" to="." method="_on_retry_pressed"]
-[connection signal="pressed" from="PauseScreen/VBoxContainer/QUIT" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="PauseScreen2/VBoxContainer/RESTART" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="PauseScreen2/VBoxContainer/QUIT" to="." method="_on_quit_pressed"]
