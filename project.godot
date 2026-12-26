@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Goom-Fly"
+config/name="SERVAIS_Louise_Goom-Fly"
 run/main_scene="uid://cklnqcods4kls"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://Assets/Sprites/Fly/ico-mouche.ico"
